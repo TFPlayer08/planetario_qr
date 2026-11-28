@@ -73,7 +73,7 @@ async function detectarImagenConus() {
   }
 
   const nombresComunes = [
-    './img/conus.jpg', './img/conus.png', './img/conus.jpeg', './img/conus.webp',
+    './img/vista-mexico.jpg', './img/conus.jpg', './img/conus.png', './img/conus.jpeg', './img/conus.webp',
     './img/goes.jpg', './img/goes.png', './img/satelite.jpg', './img/satelite.png',
     './img/img.jpg', './img/img.png', './img/imagen.jpg', './img/imagen.png'
   ];
