@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Sala Luminiscencia - Espectro Electromagnético</title>
+  
+  <!-- Tipografías Figma: Jersey 10 y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=18">
+
+  <!-- Librería Model-Viewer -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+  <!-- Three.js para el modelo biológico 3D -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="theme-ir">
+
+  <!-- 1. Visor 3D a Pantalla Limpia (Sin encabezado superior) -->
+  <model-viewer 
+    id="visor-espectro" 
+    camera-controls 
+    disable-pan
+    touch-action="none"
+    camera-target="0.15m -0.32m 0m"
+    camera-orbit="25deg 75deg 8.2m"
+    field-of-view="39deg"
+    min-camera-orbit="auto 45deg 2.2m"
+    max-camera-orbit="auto 92deg 8.4m"
+    min-field-of-view="22deg"
+    max-field-of-view="39deg"
+    interpolation-decay="150"
+    shadow-intensity="1.2"
+    exposure="1.0">
+
+    <!-- Hotspot Flor -->
+    <button class="hotspot" slot="hotspot-flor" data-position="0 1.18 0.35" data-normal="0 0.6 0.8" data-part="flor" title="Flor">
+      <span>🌸</span>
+    </button>
+
+    <!-- Hotspot Abeja -->
+    <button class="hotspot" slot="hotspot-abeja" data-position="1.28 1.98 0.45" data-normal="0.5 0.3 0.8" data-part="abeja" title="Abeja">
+      <span>🐝</span>
+    </button>
+
+    <!-- Hotspot Mineral -->
+    <button class="hotspot" slot="hotspot-mineral" data-position="-0.55 -0.62 0.58" data-normal="0 0.5 0.85" data-part="mineral" title="Mineral">
+      <span>💎</span>
+    </button>
+  </model-viewer>
+
+  <!-- 2. Controles Inferiores Transparentes -->
+  <footer class="hud-footer">
+
+    <!-- Burbuja morada translúcida (como en tu captura) al hacer click en Flor, Abeja o Roca -->
+    <div class="zoom-bubble" id="zoom-bubble" hidden>
+      <p id="zoom-bubble-text"></p>
+    </div>
+
+    <!-- Texto general del espectro integrado abajo (se oculta cuando sale la burbuja) -->
+    <p class="spectrum-caption" id="spectrum-caption">
+      El espectro infrarrojo detecta el calor térmico en la abeja y la flor.
+    </p>
+    
+    <!-- Cápsula de Vidrio con Barra Arcoíris del Espectro -->
+    <div class="spectrum-pill">
+      <span id="wavelength-text" class="wavelength-status">890 nm (infrarrojo)</span>
+      <div class="slider-track-wrap">
+        <input type="range" id="spectrum-slider" min="1" max="100" value="12">
+      </div>
+    </div>
+
+    <!-- Botón Píldora Grande con Borde Blanco -->
+    <button id="btn-spectrum-mode" class="main-pill-btn">
+      Infrarrojo
+    </button>
+
+    <!-- Texto guía claro en JetBrains Mono -->
+    <p class="helper-text" id="helper-text">
+      Desliza la barra de colores o toca el botón<br>para cambiar de espectro (toca 🌸 🐝 💎)
+    </p>
+
+  </footer>
+
+  <script type="module" src="script.js?v=16"></script>
+</body>
+</html>

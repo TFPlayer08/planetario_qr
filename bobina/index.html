@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <!-- Tipografías Figma: Jersey 10 y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <title>Bobina de Tesla - Planetario</title>
+  
+  <link rel="stylesheet" href="style.css?v=21">
+
+  <!-- Librería oficial @google/model-viewer -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+  <!-- Three.js para el modelo PBR -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Pantalla de carga inicial -->
+  <div id="loading-screen">
+    <div class="spinner"></div>
+    <p id="loading-text">Cargando Bobina 3D...</p>
+  </div>
+
+  <!-- 1. Visor 3D a Pantalla Limpia (Sin encabezado superior) -->
+  <model-viewer 
+    id="visor-tesla" 
+    camera-controls 
+    disable-pan
+    touch-action="none"
+    camera-target="0m -0.55m 0m"
+    camera-orbit="30deg 74deg 8.8m"
+    field-of-view="39deg"
+    min-camera-orbit="auto 25deg 2.0m"
+    max-camera-orbit="auto 90deg 9.0m"
+    min-field-of-view="22deg"
+    max-field-of-view="39deg"
+    interpolation-decay="150"
+    shadow-intensity="1.3"
+    shadow-softness="0.8"
+    exposure="1.15">
+
+    <!-- Hotspot 1: Toroide Superior -->
+    <button class="hotspot" slot="hotspot-toroide" data-position="0 2.12 0.45" data-normal="0 0.6 0.8" data-part="toroide">
+      <span>1</span>
+    </button>
+
+    <!-- Hotspot 2: Bobina Secundaria -->
+    <button class="hotspot" slot="hotspot-secundaria" data-position="0.38 0.55 0.18" data-normal="0.8 0 0.6" data-part="secundaria">
+      <span>2</span>
+    </button>
+
+    <!-- Hotspot 3: Bobina Primaria Helicoidal -->
+    <button class="hotspot" slot="hotspot-primaria" data-position="0.78 -0.88 0.58" data-normal="0.6 0.5 0.6" data-part="primaria">
+      <span>3</span>
+    </button>
+
+    <!-- Hotspot 4: Explosor (Spark Gap) -->
+    <button class="hotspot" slot="hotspot-explosor" data-position="0 -1.25 1.05" data-normal="0 0.3 0.95" data-part="explosor">
+      <span>4</span>
+    </button>
+  </model-viewer>
+
+  <!-- 2. Controles Inferiores Transparentes -->
+  <footer class="hud-footer">
+
+    <!-- Burbuja morada translúcida (como en tu captura) al hacer click en 1, 2, 3 o 4 -->
+    <div class="zoom-bubble" id="zoom-bubble" hidden>
+      <p id="zoom-bubble-text"></p>
+    </div>
+
+    <!-- Texto general integrado abajo (se oculta cuando sale la burbuja para no hacer ruido) -->
+    <p class="status-caption" id="status-caption">
+      ¿Sabías que la bobina de Tesla enciende focos sin cables con su campo eléctrico?
+    </p>
+
+    <!-- Cápsula del Slider (321x53, radio 25, efecto vidrio) -->
+    <div class="variac-pill">
+      <span id="variac-status" class="variac-status">0 kv (apagada)</span>
+      <div class="slider-track-wrap">
+        <input type="range" id="voltage-slider" min="0" max="250" value="0" step="5">
+      </div>
+    </div>
+
+    <!-- 3 Botones Píldora (95x51 c/u, Jersey 10) -->
+    <div class="action-grid">
+      <button id="btn-power" class="ctrl-btn power-btn">Encender</button>
+      <button id="btn-tube" class="ctrl-btn">Tubo Gas</button>
+      <button id="btn-music" class="ctrl-btn">Musical</button>
+    </div>
+
+    <!-- Texto guía inferior (281x24, JetBrains Mono 11px, 57% blanco) -->
+    <p class="helper-text" id="helper-text">
+      Toca los numeros (1-4) o sube el voltaje<br>para disparar plasma
+    </p>
+
+  </footer>
+
+  <script type="module" src="script.js?v=21"></script>
+</body>
+</html>

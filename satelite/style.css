@@ -1,0 +1,356 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: 'Jersey 10', system-ui, sans-serif;
+  background: #000000;
+  color: #ffffff;
+  position: relative;
+}
+
+/* --- 1. VISOR 3D A PANTALLA COMPLETA (NUNCA SE CORTA EN NEGRO AL HACER ZOOM) --- */
+model-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 1;
+  touch-action: none;
+  background: radial-gradient(circle at 50% 42%, #140826 0%, #090314 54%, #000000 88%);
+  --poster-color: transparent;
+  --min-hotspot-opacity: 1;
+  --max-hotspot-opacity: 1;
+}
+
+/* --- HOTSPOTS (Siempre visibles, sin cambio de color al tocar) --- */
+.hotspot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #C744FF;
+  background: rgba(8, 4, 15, 0.94);
+  color: #FFFFFF;
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 0 12px rgba(199, 68, 255, 0.85);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hotspot:hover,
+.hotspot.selected {
+  transform: scale(1.18);
+  box-shadow: 0 0 18px #C744FF;
+}
+
+/* --- BURBUJA MORADA TRANSLÚCIDA AL HACER CLICK EN 1-3 (MÁS ARRIBA Y CERCA DEL MODELO) --- */
+.zoom-bubble {
+  align-self: center;
+  width: 280px;
+  max-width: 92%;
+  min-height: 42px;
+  padding: 9px 15px;
+  margin-bottom: 72px;
+  background: rgba(155, 42, 220, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 20px 20px 6px 20px;
+  box-shadow: 0 4px 16px rgba(155, 42, 220, 0.38);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  animation: popZoomBubble 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.zoom-bubble[hidden] {
+  display: none !important;
+}
+
+@keyframes popZoomBubble {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#zoom-bubble-text {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.95);
+  text-align: left;
+  line-height: 1.15;
+  letter-spacing: 0.35px;
+}
+
+/* --- 2. CONTROLES INFERIORES 100% TRANSPARENTES (SIN SOMBRA NI RECUADRO BORROSO) --- */
+.hud-footer {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 16px 18px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud-footer button,
+.hud-footer input,
+.hud-footer .tx-progress-pill {
+  pointer-events: auto;
+}
+
+/* Texto general más arriba para no pegarse a los botones */
+.status-caption {
+  width: 286px;
+  max-width: 100%;
+  margin-bottom: 14px;
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 1.08rem;
+  color: rgba(243, 232, 255, 0.94);
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 10px rgba(199, 68, 255, 0.4);
+  padding: 0 6px;
+}
+
+/* Cápsula de progreso durante los 6 segundos de transmisión */
+.tx-progress-pill {
+  width: 268px;
+  max-width: 100%;
+  border-radius: 20px;
+  background: rgba(14, 7, 28, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 7px 14px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tx-progress-pill[hidden] {
+  display: none !important;
+}
+
+.tx-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.tx-bar-bg {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.tx-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C744FF 0%, #1d7dfa 100%);
+  box-shadow: 0 0 12px rgba(199, 68, 255, 0.9);
+  transition: width 0.15s linear;
+}
+
+/* 2 Botones Píldora Figma Reducidos a Tamaño Medio-Compacto: Escaner y Transmitir */
+.control-dock {
+  width: 236px;
+  max-width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ctrl-btn {
+  flex: 1;
+  height: 36px;
+  border-radius: 999px;
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 400;
+  color: #FFFFFF;
+  background: rgba(199, 68, 255, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.ctrl-btn.primary-btn {
+  background: #C744FF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 14px rgba(199, 68, 255, 0.5);
+}
+
+.ctrl-btn.active-scan,
+.ctrl-btn.active-transmit {
+  background: #C744FF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 18px rgba(199, 68, 255, 0.85);
+}
+
+/* --- TEXTO INFERIOR (JetBrains Mono Regular 11px, 150%, #FFFFFF 57%) --- */
+.helper-text {
+  width: 295px;
+  max-width: 100%;
+  min-height: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 150%;
+  color: rgba(255, 255, 255, 0.65);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  text-align: center;
+}
+
+/* --- 3. MODAL DE IMAGEN SATELITAL CONUS --- */
+.conus-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: fadeInModal 0.25s ease;
+}
+
+.conus-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.conus-modal-card {
+  width: 100%;
+  max-width: 350px;
+  background: #0d0618;
+  border: 2px solid #C744FF;
+  border-radius: 24px;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 0 30px rgba(199, 68, 255, 0.45);
+}
+
+.conus-modal-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.conus-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #e9d5ff;
+  letter-spacing: 0.4px;
+}
+
+.conus-close-x {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conus-img-wrapper {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(199, 68, 255, 0.4);
+  background: #000000;
+  max-height: 52dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#conus-img {
+  width: 100%;
+  height: auto;
+  max-height: 52dvh;
+  object-fit: contain;
+  display: block;
+}
+
+.conus-caption {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 1.2rem;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: 0.4px;
+  background: rgba(199, 68, 255, 0.18);
+  border: 1px solid rgba(199, 68, 255, 0.4);
+  border-radius: 14px;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.conus-close-btn {
+  width: 150px;
+  height: 44px;
+  border-radius: 999px;
+  background: #C744FF;
+  border: 2px solid #FFFFFF;
+  color: #FFFFFF;
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 1.35rem;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(199, 68, 255, 0.55);
+}

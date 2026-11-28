@@ -1,0 +1,6 @@
+# Ignorar entorno virtual y archivos que no van al repositorio
+lumi/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

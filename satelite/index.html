@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Satélite GOES - Planetario</title>
+  
+  <!-- Tipografías Figma: Jersey 10 y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=21">
+
+  <!-- Librería Model-Viewer de Google -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+  <!-- Importmap para Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 1. Visor 3D a Pantalla Completa (Al hacer zoom el modelo nunca se corta en negro) -->
+  <model-viewer 
+    id="visor-satelite" 
+    camera-controls 
+    disable-pan
+    touch-action="none"
+    camera-target="0m -0.22m 0m"
+    camera-orbit="28deg 74deg 9.4m"
+    field-of-view="40deg"
+    min-camera-orbit="auto 35deg 2.4m"
+    max-camera-orbit="auto 105deg 9.5m"
+    min-field-of-view="24deg"
+    max-field-of-view="40deg"
+    interpolation-decay="150"
+    shadow-intensity="1.3"
+    exposure="1.15">
+
+    <!-- Hotspot 1: Paneles Solares GOES -->
+    <button class="hotspot" slot="hotspot-paneles" data-position="1.95 0.15 0.25" data-normal="0 0.3 0.95" data-part="paneles">
+      <span>1</span>
+    </button>
+
+    <!-- Hotspot 2: Antena de Banda L / Alta Ganancia -->
+    <button class="hotspot" slot="hotspot-antena" data-position="0 1.48 0.38" data-normal="0 0.5 0.85" data-part="antena">
+      <span>2</span>
+    </button>
+
+    <!-- Hotspot 3: Cámara ABI (Sensor Multiespectral) -->
+    <button class="hotspot" slot="hotspot-sensor" data-position="0 -1.18 0.58" data-normal="0 -0.2 0.95" data-part="sensor">
+      <span>3</span>
+    </button>
+  </model-viewer>
+
+  <!-- 2. Controles Inferiores Transparentes (Flotan sobre el visor sin cortarlo en negro) -->
+  <footer class="hud-footer">
+
+    <!-- Burbuja morada translúcida (como en tu captura) al hacer click en 1, 2 o 3 -->
+    <div class="zoom-bubble" id="zoom-bubble" hidden>
+      <p id="zoom-bubble-text"></p>
+    </div>
+
+    <!-- Texto breve y limpio (se oculta cuando sale la burbuja) -->
+    <p class="status-caption" id="status-caption">
+      El satélite GOES vigila huracanes y el clima de la Tierra a 35,786 km.
+    </p>
+
+    <!-- Barra de progreso de transmisión (visible durante los 6s de envío) -->
+    <div class="tx-progress-pill" id="tx-progress-pill" hidden>
+      <div class="tx-progress-header">
+        <span id="tx-status-label">Recibiendo imagen satelital...</span>
+        <span id="tx-timer-label">6s</span>
+      </div>
+      <div class="tx-bar-bg">
+        <div class="tx-bar-fill" id="tx-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- 2 Botones Píldora Figma: Escaner y Transmitir -->
+    <div class="control-dock">
+      <button id="btn-scan" class="ctrl-btn">
+        Escaner
+      </button>
+      <button id="btn-transmit" class="ctrl-btn primary-btn">
+        Transmitir
+      </button>
+    </div>
+
+    <!-- Texto guía inferior en JetBrains Mono -->
+    <p class="helper-text">
+      Toca los numeros (1-3), activa el escaner o transmite una captura a Tierra
+    </p>
+  </footer>
+
+  <!-- 3. Modal de Imagen Satelital CONUS (Aparece tras 6 segundos de Transmitir) -->
+  <div class="conus-modal-backdrop" id="conus-modal" hidden>
+    <div class="conus-modal-card">
+      <div class="conus-modal-header">
+        <span class="conus-badge">📡 TRANSMISIÓN RECIBIDA · GOES</span>
+        <button class="conus-close-x" id="btn-close-modal-x" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="conus-img-wrapper">
+        <img id="conus-img" src="" alt="Vista CONUS desde satélite GOES">
+      </div>
+      <p class="conus-caption">
+        Imagen tomada desde el satelite con vista CONUS.
+      </p>
+      <button class="conus-close-btn" id="btn-close-modal">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="script.js?v=19"></script>
+</body>
+</html>
