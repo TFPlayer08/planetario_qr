@@ -1,0 +1,737 @@
+/* Planetario Tuxtla · Sala Universo · Fases de la Luna */
+:root {
+  --fondo: #070a19;
+  --morado: #b833ff;
+  --rosa-neon: #ff2be2;
+  --azul-luz: #7ce8ff;
+  --texto: #ffffff;
+  --suave: #d2d7ee;
+  --borde-tarjeta: rgba(188, 175, 255, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'Nunito', sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--rosa-neon);
+  outline-offset: 3px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Cámara de fondo opcional + cielo estrellado */
+#camara-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+#camara-fondo.activa {
+  opacity: 1;
+}
+
+.fondo-estrellas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(92, 68, 195, 0.32), transparent 48%),
+    radial-gradient(circle at 82% 74%, rgba(70, 189, 255, 0.14), transparent 34%),
+    radial-gradient(circle at 18% 12%, rgba(190, 45, 240, 0.18), transparent 30%),
+    #070a19;
+}
+
+.fondo-estrellas::before,
+.fondo-estrellas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.78;
+  background-image:
+    radial-gradient(1.2px 1.2px at 9% 16%, #fff, transparent),
+    radial-gradient(2px 2px at 24% 62%, #8bdcff, transparent),
+    radial-gradient(1.2px 1.2px at 46% 25%, #fff, transparent),
+    radial-gradient(2px 2px at 69% 12%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 92% 38%, #f2b8ff, transparent),
+    radial-gradient(1.2px 1.2px at 60% 83%, #fff, transparent),
+    radial-gradient(2px 2px at 15% 91%, #bdbeff, transparent),
+    radial-gradient(1.2px 1.2px at 81% 81%, #fff, transparent);
+  background-size: 270px 315px;
+}
+
+.fondo-estrellas::after {
+  transform: translate(43px, 90px) scale(1.15);
+  opacity: 0.45;
+}
+
+.velo-camara {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 7, 22, 0.55), rgba(4, 7, 22, 0.16) 45%, rgba(5, 7, 24, 0.7));
+}
+
+/* ==========================================
+   PANTALLA 1: PORTADA (Fases-luna)
+   ========================================== */
+.vista-inicio {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: max(14px, env(safe-area-inset-top)) 18px 20px;
+}
+
+.barra-logos-superiores {
+  width: 100%;
+  max-width: 355px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 6px;
+}
+
+.logo-inst {
+  height: 40px;
+  width: auto;
+  max-width: 44%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+}
+
+.intro-card {
+  width: 100%;
+  max-width: 355px;
+  min-height: min(515px, 76dvh);
+  padding: 26px 24px 26px;
+  border-radius: 28px;
+  border: 1px solid rgba(185, 160, 255, 0.26);
+  background: linear-gradient(155deg, rgba(28, 22, 68, 0.94), rgba(11, 13, 33, 0.95) 55%, rgba(24, 18, 56, 0.96));
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.intro-luna {
+  position: relative;
+  width: 220px;
+  height: 185px;
+  display: grid;
+  place-items: center;
+  margin: 2px auto 4px;
+}
+
+.intro-luna::before {
+  content: '';
+  position: absolute;
+  width: 215px;
+  height: 70px;
+  border: 1.5px solid rgba(140, 168, 255, 0.42);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+
+.intro-luna-esfera {
+  position: relative;
+  width: 166px;
+  height: 166px;
+  border-radius: 50%;
+  box-shadow:
+    14px 10px 42px rgba(0, 0, 0, 0.65),
+    0 0 38px rgba(165, 150, 255, 0.25);
+  animation: flotar 4.5s ease-in-out infinite;
+}
+
+.estrella-intro {
+  position: absolute;
+  color: #88edff;
+  text-shadow: 0 0 14px #70eaff;
+  font-size: 22px;
+  pointer-events: none;
+}
+
+.estrella-intro.a {
+  right: 12px;
+  top: 14px;
+}
+
+.estrella-intro.b {
+  left: 16px;
+  bottom: 12px;
+}
+
+.titulo-portada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4px 0 2px;
+  font-weight: 400;
+}
+
+.subtitulo-portada {
+  font-family: 'Jersey 10', sans-serif;
+  font-size: clamp(1.95rem, 7.2vw, 2.3rem);
+  color: #ffffff;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.palabra-neon {
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+  font-size: clamp(4.8rem, 19vw, 5.9rem);
+  line-height: 0.82;
+  letter-spacing: 2px;
+  color: var(--rosa-neon);
+  text-shadow:
+    0 0 14px rgba(255, 43, 226, 0.85),
+    0 0 34px rgba(255, 43, 226, 0.55);
+  margin-top: 2px;
+}
+
+.mini-fases {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 10px;
+  margin: 6px 0 12px;
+  border-radius: 14px;
+  background: rgba(8, 10, 28, 0.78);
+  border: 1px solid rgba(185, 165, 255, 0.24);
+  box-shadow: inset 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+#mini-fases-canvas {
+  width: 100%;
+  height: auto;
+  max-height: 38px;
+  display: block;
+}
+
+.acciones-portada {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.boton-principal {
+  width: 78%;
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: linear-gradient(100deg, #b833ff, #844df7);
+  color: #ffffff;
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 1.7rem;
+  letter-spacing: 0.8px;
+  line-height: 1;
+  box-shadow: 0 8px 26px rgba(184, 51, 255, 0.45);
+}
+
+.boton-secundario {
+  width: 78%;
+  border-radius: 999px;
+  padding: 6px 15px;
+  background: #ffffff;
+  color: var(--morado);
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  text-shadow: 0 0 8px rgba(184, 51, 255, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================
+   PANTALLA 2: LUNA 3D (fases-luna-3d)
+   ========================================== */
+.vista-luna {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.logos-cabecera {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: 16px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  pointer-events: none;
+}
+
+.logo-cabecera-item {
+  height: 26px;
+  width: auto;
+  max-width: 68px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+}
+
+.marcador-iluminacion {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: 20px;
+  z-index: 5;
+  text-align: right;
+  pointer-events: none;
+}
+
+.marcador-iluminacion span {
+  display: block;
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+}
+
+.marcador-iluminacion strong {
+  display: block;
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 0.92;
+  color: var(--rosa-neon);
+  text-shadow:
+    0 0 12px rgba(255, 43, 226, 0.85),
+    0 0 26px rgba(255, 43, 226, 0.45);
+}
+
+.zona-modelo {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 240px;
+  margin-top: 22px;
+}
+
+.arco-orbita {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 52%;
+  border: 1px solid rgba(154, 140, 245, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.arco-uno {
+  width: min(94vw, 480px);
+  height: 38%;
+  transform: translate(-50%, -50%) rotate(-22deg);
+}
+
+.arco-dos {
+  width: min(86vw, 440px);
+  height: 43%;
+  transform: translate(-50%, -50%) rotate(21deg);
+  opacity: 0.55;
+}
+
+#lienzo-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  touch-action: none;
+  cursor: grab;
+}
+
+#lienzo-3d:active {
+  cursor: grabbing;
+}
+
+#lienzo-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mensaje-modelo {
+  position: absolute;
+  z-index: 4;
+  top: 42%;
+  left: 10%;
+  width: 80%;
+  text-align: center;
+  padding: 13px;
+  border-radius: 13px;
+  background: #1d1c36;
+  color: #f6ddff;
+  font-size: 0.9rem;
+}
+
+/* Tarjeta inferior y botones */
+.panel-inferior {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 375px;
+  margin: 0 auto;
+  padding: 0 22px max(14px, env(safe-area-inset-bottom));
+}
+
+.tarjeta-fase {
+  position: relative;
+  padding: 12px 14px 11px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(16, 18, 42, 0.93), rgba(28, 30, 68, 0.93));
+  border: 1px solid var(--borde-tarjeta);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+.tarjeta-fase h2 {
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+  font-size: 1.68rem;
+  line-height: 1;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.tarjeta-fase > p {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--suave);
+  margin-bottom: 9px;
+}
+
+.globo-curiosidad {
+  width: 92%;
+  margin-left: auto;
+  margin-right: -8px;
+  margin-bottom: -4px;
+  padding: 7px 12px;
+  border-radius: 16px 16px 4px 16px;
+  background: linear-gradient(110deg, #b833ff, #9438f5);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.45);
+}
+
+.globo-curiosidad p {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.navegacion-fases {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 2px 0;
+}
+
+.boton-nav-icono {
+  width: 42px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--morado);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(184, 51, 255, 0.45);
+}
+
+.boton-nav-icono svg {
+  width: 22px;
+  height: 22px;
+}
+
+.boton-play {
+  width: 52px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--morado);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 16px rgba(184, 51, 255, 0.45);
+}
+
+.boton-play[aria-pressed="true"] {
+  background: var(--rosa-neon);
+}
+
+.aviso {
+  position: absolute;
+  z-index: 8;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(90vw, 340px);
+  text-align: center;
+  padding: 10px 15px;
+  background: rgba(24, 18, 48, 0.95);
+  color: #ffffff;
+  border: 1px solid var(--morado);
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+
+@keyframes flotar {
+  50% { transform: translateY(-7px); }
+}
+
+@media (max-height: 670px) {
+  .intro-card {
+    padding: 22px 20px;
+    min-height: 82dvh;
+  }
+  .intro-luna {
+    height: 148px;
+  }
+  .intro-luna-esfera {
+    width: 136px;
+    height: 136px;
+  }
+  .palabra-neon {
+    font-size: 4.4rem;
+  }
+  .zona-modelo {
+    min-height: 195px;
+    margin-top: 14px;
+  }
+  .tarjeta-fase {
+    padding: 14px 15px 12px;
+  }
+  .navegacion-fases {
+    padding-top: 14px;
+  }
+}
+
+/* Adaptación cuando se gira el celular en horizontal (landscape) */
+@media (orientation: landscape) and (max-height: 540px) {
+  .vista-inicio {
+    padding: 8px 16px;
+  }
+  .intro-card {
+    max-width: 470px;
+    min-height: auto;
+    max-height: 94dvh;
+    padding: 12px 20px;
+    border-radius: 22px;
+    gap: 2px;
+  }
+  .intro-luna {
+    width: 120px;
+    height: 86px;
+    margin: 0 auto;
+  }
+  .intro-luna::before {
+    width: 118px;
+    height: 38px;
+  }
+  .intro-luna-esfera {
+    width: 82px;
+    height: 82px;
+  }
+  .estrella-intro {
+    font-size: 15px;
+  }
+  .subtitulo-portada {
+    font-size: 1.45rem;
+  }
+  .palabra-neon {
+    font-size: 2.9rem;
+  }
+  .mini-fases {
+    padding: 4px 8px;
+    margin: 3px 0 6px;
+    font-size: 0.95rem;
+  }
+  .acciones-portada {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+  }
+  .boton-principal {
+    width: auto;
+    flex: 1.2;
+    padding: 7px 14px;
+    font-size: 1.45rem;
+  }
+  .boton-secundario {
+    width: auto;
+    flex: 1;
+    padding: 7px 12px;
+    font-size: 1.05rem;
+  }
+
+  /* En horizontal: Luna 3D a la izquierda y tarjeta + botones a la derecha */
+  .vista-luna {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logos-cabecera {
+    top: max(10px, env(safe-area-inset-top));
+    left: 14px;
+  }
+  .logo-cabecera-item {
+    height: 20px;
+    max-width: 54px;
+  }
+  .barra-logos-superiores {
+    max-width: 470px;
+  }
+  .logo-inst {
+    height: 24px;
+  }
+  .marcador-iluminacion {
+    top: max(8px, env(safe-area-inset-top));
+    right: 16px;
+  }
+  .marcador-iluminacion span {
+    font-size: 0.8rem;
+  }
+  .marcador-iluminacion strong {
+    font-size: 1.75rem;
+  }
+  .zona-modelo {
+    flex: 1 1 52%;
+    height: 100%;
+    min-height: 0;
+    margin-top: 0;
+  }
+  .arco-uno {
+    width: min(46vw, 320px);
+    height: 44%;
+  }
+  .arco-dos {
+    width: min(42vw, 290px);
+    height: 48%;
+  }
+  .panel-inferior {
+    flex: 0 0 min(48%, 350px);
+    max-width: 350px;
+    margin: 0;
+    padding: 46px 16px max(10px, env(safe-area-inset-bottom)) 6px;
+  }
+  .tarjeta-fase {
+    padding: 11px 13px 10px;
+    border-radius: 18px;
+  }
+  .tarjeta-fase h2 {
+    font-size: 1.55rem;
+    margin-bottom: 3px;
+  }
+  .tarjeta-fase > p {
+    font-size: 0.72rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .globo-curiosidad {
+    width: 96%;
+    margin-right: -6px;
+    margin-bottom: -4px;
+    padding: 7px 11px;
+    border-radius: 14px 14px 4px 14px;
+  }
+  .globo-curiosidad p {
+    font-size: 0.68rem;
+    line-height: 1.24;
+  }
+  .navegacion-fases {
+    padding: 10px 2px 0;
+  }
+  .boton-nav-icono {
+    width: 40px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .boton-nav-icono svg {
+    width: 22px;
+    height: 22px;
+  }
+  .boton-play {
+    width: 52px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 1.15rem;
+  }
+}
+
+/* Botones más compactos en cualquier pantalla horizontal */
+@media (orientation: landscape) {
+  .boton-principal {
+    max-width: 215px;
+    padding: 7px 14px;
+    font-size: 1.35rem;
+  }
+  .boton-nav-icono {
+    width: 36px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  .boton-nav-icono svg {
+    width: 18px;
+    height: 18px;
+  }
+  .boton-play {
+    width: 46px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-luna-esfera {
+    animation: none;
+  }
+}
