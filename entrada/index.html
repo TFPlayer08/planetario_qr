@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planetario Tuxtla - WebAR</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <video id="camara-fondo" autoplay playsinline muted></video>
+
+  <audio id="audio-fondo" loop preload="auto">
+    <source src="https://res.cloudinary.com/jqveenee/video/upload/v1792970588/diff_style-relaxing-spacey-intro-380782.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="vista-escaneo" class="capa-ui">
+    <div class="logos-inicio">
+      <img src="../assets/logo-planetario-tuxtla.png" alt="Planetario Tuxtla" class="logo-institucional logo-planetario-img">
+      <span class="logos-divisor" aria-hidden="true"></span>
+      <img src="../assets/logo-agencia-digital.png" alt="Agencia Digital Tecnológica del Estado - Gobierno de Chiapas" class="logo-institucional logo-agencia-img">
+    </div>
+    <div class="marco-qr"></div>
+    <button id="btn-escanear" class="boton-morado">Escanear</button>
+  </div>
+
+  <div id="vista-entrada" class="capa-ui oculto">
+    <div class="popup-planetario">
+      <button id="btn-conoceras" class="boton-morado">¿Que conoceras?</button>
+    </div>
+  </div>
+
+  <div id="vista-conoceras" class="capa-ui oculto">
+    <div class="popup-video-contenedor">
+      <video id="video-conoceras" playsinline controls loop>
+        <source src="https://res.cloudinary.com/jqveenee/video/upload/v1792970015/AQNaw7x8yAhmzdNB2pvcH7f1FClfBUIXVPPdCx3TYVsoCsvyUk_yzqSwP7sK-SVX2BQFQbENcmWsRJaeNU4x_arNf-Wh1xZsQpesgRsEHVwcQQ.mp4" type="video/mp4">
+        Tu navegador no soporta reproducción de video.
+      </video>
+      <button id="btn-regresar" class="boton-morado">Regresar</button>
+    </div>
+  </div> 
+
+  <script src="script.js"></script>
+</body>
+</html>

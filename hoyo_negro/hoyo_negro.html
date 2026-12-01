@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planetario Tuxtla - Agujero Negro AR</title>
+
+  <!-- Fuente Jersey 10 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <link rel="stylesheet" href="hoyo-negro.css">
+</head>
+<body>
+
+
+  <video id="camara-fondo" autoplay playsinline muted></video>
+
+  <!-- Logos institucionales: Planetario Tuxtla | Agencia Digital Tecnológica del Estado -->
+  <div class="barra-logos">
+    <div class="barra-logos-inner">
+      <img src="../assets/logo-planetario-tuxtla.png" alt="Planetario Tuxtla" class="logo-institucional logo-planetario-img">
+      <span class="logos-divisor" aria-hidden="true"></span>
+      <img src="../assets/logo-agencia-digital.png" alt="Agencia Digital Tecnológica del Estado - Gobierno de Chiapas" class="logo-institucional logo-agencia-img">
+    </div>
+  </div>
+
+  <div id="vista-escaneo" class="capa-ui">
+    <div class="marco-qr"></div>
+    <button id="btn-escanear" class="boton-morado">Escanear</button>
+  </div>
+
+  
+  <div id="vista-ar-hoyo" class="capa-ui oculto">
+    
+
+    <audio id="audio-fondo" loop preload="auto">
+     <source src="https://res.cloudinary.com/jqveenee/video/upload/v1792970588/diff_style-relaxing-spacey-intro-380782.mp3" type="audio/mpeg">
+    </audio>
+    <div class="globo-texto globo-izquierda">
+      ¿Sabías que si cayeras en un agujero negro sufrirías un proceso científico llamado espaguetización? 🍝🚀
+    </div>
+
+
+    <div id="lienzo-3d"></div>
+
+
+    <div class="contenedor-globos-abajo">
+      <div class="globo-texto globo-derecha">
+        La gravedad jalaría tus pies con mushisima fuerza!
+      </div>
+      <div class="globo-texto globo-derecha">
+        Te estiraría como un fideo hasta convertirte en un hilo de átomos. 🌌💥
+      </div>
+    </div>
+
+  </div>
+
+  <script src="hoyo-negro.js"></script>
+</body>
+</html>

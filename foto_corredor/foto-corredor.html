@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Planetario Tuxtla - Foto Espacial</title>
+
+  <!-- Fuentes: Jersey 10 (cámara) + Silkscreen y Space Mono (carta de inicio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="foto-corredor.css">
+
+  <!-- MediaPipe Holistic (Cuerpo + Manos) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. CARTA DE INICIO (BIENVENIDA)
+       ========================================================= -->
+  <section id="welcome-view">
+    <div class="welcome-card">
+      <div class="welcome-logos">
+        <img src="../assets/logo-planetario-tuxtla.png" alt="Planetario Tuxtla" class="logo-institucional logo-planetario-img">
+        <span class="logos-divisor" aria-hidden="true"></span>
+        <img src="../assets/logo-agencia-digital.png" alt="Agencia Digital Tecnológica del Estado - Gobierno de Chiapas" class="logo-institucional logo-agencia-img">
+      </div>
+
+      <div class="hero-astronaut-box">
+        <img src="../assets/astronauta.png" alt="Astronauta Planetario Tuxtla" class="hero-astronaut-img">
+      </div>
+
+      <h1 class="welcome-title">
+        <span class="title-white">Una foto de otro</span>
+        <span class="title-neon">Planeta</span>
+      </h1>
+
+      <p class="welcome-desc">
+        Colócate junto al astronauta y<br>
+        lleva tu recuerdo de este<br>
+        Planetario Tuxtla
+      </p>
+
+      <button id="btn-activar-camara" class="btn-activate-camera" type="button">
+        <svg class="cam-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 3L7.17 5H4C2.9 5 2 5.9 2 7V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V7C22 5.9 21.1 5 20 5H16.83L15 3H9ZM12 18C9.24 18 7 15.76 7 13C7 10.24 9.24 8 12 8C14.76 8 17 10.24 17 13C17 15.76 14.76 18 12 18ZM12 10C10.34 10 9 11.34 9 13C9 14.66 10.34 16 12 16C13.66 16 15 14.66 15 13C15 11.34 13.66 10 12 10Z"/>
+        </svg>
+        <span>Activar camara</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. CÁMARA AR Y REVISIÓN DE FOTO (Oculta al inicio)
+       ========================================================= -->
+  <div id="contenedor-app" class="contenedor-app oculto">
+    
+    <!-- Feed de Video -->
+    <video id="camara-feed" autoplay playsinline muted></video>
+    
+    <!-- Imagen del Astronauta en Realidad Aumentada -->
+    <img id="astronauta-ar" src="../assets/base.png" alt="Astronauta">
+
+    <!-- Canvas oculto para procesar la foto -->
+    <canvas id="canvas-foto" class="oculto"></canvas>
+    
+    <!-- UI: Capa Superior -->
+    <div class="ui-superior">
+      <div class="fila-top">
+        <button id="btn-voltear" class="btn-icono" aria-label="Voltear cámara">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </button>
+      </div>
+      <h1 class="titulo-principal">Mira, estoy en el<br>Planetario Tuxtla!</h1>
+    </div>
+
+    <!-- PANTALLA 1: Vista de Captura -->
+    <div id="vista-captura" class="ui-inferior">
+      <button id="btn-tomar-foto" class="btn-obturador" aria-label="Tomar foto">
+        <div class="obturador-interno"></div>
+      </button>
+    </div>
+
+    <!-- PANTALLA 2: Vista de Revisión -->
+    <div id="vista-revision" class="ui-inferior oculto">
+      <div class="botones-accion">
+        <button id="btn-repetir" class="btn-morado btn-secundario">← Repetir</button>
+        <button id="btn-guardar" class="btn-morado btn-primario">↓ Guardar</button>
+        <button id="btn-whatsapp" class="btn-verde">WhatsApp</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="foto-corredor.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+#camara-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.capa-ui {
+  position: relative;
+  z-index: 2;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 18px 92px 18px;
+}
+
+.barra-logos {
+  position: fixed;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.barra-logos-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 16px;
+  max-width: 100%;
+  border-radius: 16px;
+  background: rgba(10, 8, 22, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.barra-logos .logo-institucional {
+  height: 40px;
+  max-width: 44%;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.barra-logos .logo-planetario-img {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+}
+
+.barra-logos .logo-agencia-img {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+}
+
+.barra-logos .logos-divisor {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.oculto { display: none !important; }
+
+/* Marco lector QR */
+.marco-qr {
+  width: 240px;
+  height: 240px;
+  border: 4px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  margin: auto;
+  box-shadow: 0 0 0 4000px rgba(0, 0, 0, 0.45);
+}
+
+/* Botón de la pantalla de escaneo */
+.boton-morado {
+  font-family: 'Jersey 10', sans-serif;
+  background: #b833ff;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 16px 32px;
+  font-size: 2rem;
+  width: 85%;
+  max-width: 320px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(184, 51, 255, 0.5);
+}
+
+/* Globos de texto estilo Figma */
+.globo-texto {
+  font-family: 'Jersey 10', sans-serif;
+  background: #b833ff;
+  color: #ffffff;
+  font-size: 1.10rem;
+  line-height: 1.1rem;
+  letter-spacing: 0.5px;
+  padding: 12px 18px;
+  width: 88%;
+  max-width: 340px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  z-index: 3;
+  animation: aparecerGlobo 0.45s ease-out backwards;
+  pointer-events: none; 
+}
+
+#lienzo-3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: grab;
+  /* Gradiente negro radial detrás del modelo 3D para que no se pierda con la cámara */
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.72) 28%,
+    rgba(0, 0, 0, 0.35) 52%,
+    rgba(0, 0, 0, 0.0) 76%
+  );
+}
+
+/* Globo superior con esquina inferior izquierda más recta */
+.globo-izquierda {
+  align-self: flex-start;
+  border-radius: 28px 28px 28px 6px;
+}
+
+/* Contenedor de los 2 globos de abajo */
+.contenedor-globos-abajo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  z-index: 3;
+}
+
+/* Globos inferiores con esquina inferior derecha más recta */
+.globo-derecha {
+  align-self: flex-end;
+  border-radius: 28px 28px 6px 28px;
+}
+
+.contenedor-globos-abajo .globo-derecha:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.contenedor-globos-abajo .globo-derecha:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+@keyframes aparecerGlobo {
+  from { transform: translateY(15px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
