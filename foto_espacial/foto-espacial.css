@@ -1,0 +1,751 @@
+/* Planetario Tuxtla · Foto Espacial */
+:root {
+  color-scheme: dark;
+  --fondo: #080c21;
+  --morado: #b833ff;
+  --morado-oscuro: rgba(105, 38, 178, 0.88);
+  --rosa-neon: #ff2be2;
+  --texto: #ffffff;
+  --suave: #d6dbf2;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'Nunito', sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--rosa-neon);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.fotomaton {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--fondo);
+  overflow: hidden;
+}
+
+#video-camara {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#lienzo-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.destello {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.destello.disparar {
+  animation: flash 0.36s ease-out;
+}
+
+@keyframes flash {
+  0% { opacity: 0; }
+  16% { opacity: 0.96; }
+  100% { opacity: 0; }
+}
+
+/* ==========================================
+   CABECERA SUPERIOR (v1 y v2)
+   ========================================== */
+.cabecera {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: max(16px, env(safe-area-inset-top)) 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.pastilla-filtro {
+  pointer-events: auto;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(12, 16, 42, 0.76);
+  border: 1px solid rgba(188, 175, 255, 0.4);
+  backdrop-filter: blur(10px);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #f3f5ff;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.pastilla-filtro[aria-pressed="true"] {
+  background: rgba(184, 51, 255, 0.85);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.boton-cambiar {
+  pointer-events: auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(12, 16, 42, 0.65);
+  border: 1px solid rgba(190, 180, 255, 0.38);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  border-radius: 11px;
+}
+
+.boton-cambiar svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ==========================================
+   PANTALLA 1: PORTADA (foto-espacial)
+   ========================================== */
+.pantalla-inicio {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: max(14px, env(safe-area-inset-top)) 18px 20px;
+  background: radial-gradient(circle at 50% 45%, rgba(8, 12, 34, 0.35), rgba(5, 7, 22, 0.78));
+}
+
+.barra-logos-superiores {
+  width: 100%;
+  max-width: 355px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 6px;
+}
+
+.logo-inst {
+  height: 40px;
+  width: auto;
+  max-width: 44%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+}
+
+.tarjeta-inicio {
+  width: 100%;
+  max-width: 355px;
+  min-height: min(510px, 76dvh);
+  padding: 28px 24px 28px;
+  border-radius: 28px;
+  border: 1px solid rgba(185, 160, 255, 0.26);
+  background: linear-gradient(155deg, rgba(28, 22, 68, 0.93), rgba(11, 13, 33, 0.95) 55%, rgba(24, 18, 56, 0.96));
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.ilustracion-planeta {
+  position: relative;
+  width: 185px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+
+.ilustracion-planeta::before {
+  content: '';
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 255, 0.35) 0%, rgba(56, 189, 248, 0.14) 55%, transparent 74%);
+  pointer-events: none;
+}
+
+.icono-planeta {
+  position: relative;
+  font-size: 5.8rem;
+  line-height: 1;
+  filter: drop-shadow(0 6px 24px rgba(255, 158, 75, 0.5));
+  animation: flotarPlaneta 4.5s ease-in-out infinite;
+}
+
+.estrella-portada {
+  position: absolute;
+  color: #88edff;
+  text-shadow: 0 0 12px #70eaff;
+  font-size: 22px;
+  pointer-events: none;
+}
+
+.estrella-portada.a {
+  right: 16px;
+  top: 12px;
+}
+
+.estrella-portada.b {
+  left: 18px;
+  bottom: 14px;
+}
+
+.titulo-portada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.subtitulo-portada {
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.15rem, 8vw, 2.55rem);
+  color: #ffffff;
+  letter-spacing: 0.8px;
+  line-height: 1;
+}
+
+.palabra-neon {
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+  font-size: clamp(4rem, 15.8vw, 4.85rem);
+  line-height: 0.88;
+  letter-spacing: 2px;
+  color: var(--rosa-neon);
+  text-shadow:
+    0 0 14px rgba(255, 43, 226, 0.85),
+    0 0 34px rgba(255, 43, 226, 0.55);
+  margin-top: 2px;
+}
+
+.descripcion-inicio {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--suave);
+  margin: 4px 0 8px;
+}
+
+.boton-principal {
+  width: 78%;
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: linear-gradient(100deg, #b833ff, #844df7);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+  font-size: 1.45rem;
+  letter-spacing: 0.6px;
+  line-height: 1;
+  box-shadow: 0 8px 26px rgba(184, 51, 255, 0.45);
+}
+
+.boton-principal svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.mensaje-error {
+  color: #ffe2e9;
+  background: rgba(158, 34, 88, 0.35);
+  border: 1px solid rgba(255, 131, 167, 0.45);
+  border-radius: 11px;
+  padding: 10px;
+  font-size: 0.76rem;
+  margin-top: 8px;
+}
+
+/* ==========================================
+   PANTALLA 2: CONTROLES CÁMARA (foto-espacial-v1)
+   ========================================== */
+.controles {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0 18px max(24px, env(safe-area-inset-bottom));
+}
+
+.selector-marcos {
+  width: min(100%, 275px);
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.opcion-marco {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 5px 8px;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--morado-oscuro);
+  border: 1.8px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.opcion-marco.activo {
+  background: var(--morado);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(184, 51, 255, 0.65);
+}
+
+.fila-disparo {
+  position: relative;
+  width: min(100%, 340px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fila-disparo .pastilla-filtro {
+  position: absolute;
+  right: 0;
+  padding: 5px 10px;
+  font-size: 0.68rem;
+}
+
+.boton-disparo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
+}
+
+.boton-disparo span {
+  display: block;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #090c20;
+}
+
+/* ==========================================
+   PANTALLA 3: RESULTADO (foto-espacial-v2)
+   ========================================== */
+.pantalla-resultado {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #080c21;
+}
+
+.pantalla-resultado > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.acciones-resultado {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 16px max(26px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(transparent, rgba(5, 8, 25, 0.88) 45%);
+}
+
+.boton-repetir,
+.boton-compartir,
+.boton-guardar {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+  font-size: 1.08rem;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.boton-repetir {
+  background: var(--morado-oscuro);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.boton-compartir {
+  flex: 1.2;
+  background: linear-gradient(100deg, #ff2be2, #b833ff);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(255, 43, 226, 0.5);
+}
+
+.boton-compartir svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.boton-guardar {
+  background: var(--morado);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(184, 51, 255, 0.55);
+}
+
+/* Modal / Panel de compartir en redes sociales */
+.panel-compartir {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  background: rgba(5, 8, 24, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.tarjeta-compartir {
+  width: min(100%, 380px);
+  background: linear-gradient(155deg, rgba(28, 22, 68, 0.97), rgba(12, 15, 38, 0.98));
+  border: 1px solid rgba(200, 175, 255, 0.35);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cabecera-compartir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cabecera-compartir h2 {
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.boton-cerrar-compartir {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+}
+
+.etiqueta-publicacion {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--suave);
+}
+
+.texto-publicacion {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(184, 51, 255, 0.5);
+  background: rgba(8, 11, 28, 0.85);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  padding: 9px 11px;
+  resize: none;
+}
+
+.botones-redes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.boton-red {
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.boton-red-principal {
+  grid-column: 1 / -1;
+  background: linear-gradient(100deg, #ff2be2, #b833ff);
+  border-color: #ffffff;
+  padding: 10px 14px;
+  font-size: 1.2rem;
+}
+
+.boton-whatsapp {
+  background: #16a34a;
+}
+
+.boton-facebook {
+  background: #2563eb;
+}
+
+.boton-x {
+  grid-column: 1 / -1;
+  background: #1e293b;
+}
+
+.aviso {
+  position: absolute;
+  z-index: 16;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  background: rgba(18, 24, 57, 0.94);
+  color: #ffffff;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid var(--morado);
+}
+
+@keyframes flotarPlaneta {
+  50% { transform: translateY(-7px) rotate(-3deg); }
+}
+
+@media (max-height: 640px) {
+  .tarjeta-inicio {
+    padding: 22px 20px;
+    min-height: 82dvh;
+  }
+  .ilustracion-planeta {
+    height: 118px;
+  }
+  .icono-planeta {
+    font-size: 4.4rem;
+  }
+  .palabra-neon {
+    font-size: 3.6rem;
+  }
+  .controles {
+    gap: 11px;
+    padding-bottom: 16px;
+  }
+}
+
+/* Adaptación cuando el visitante gira el teléfono en horizontal (landscape) */
+@media (orientation: landscape) and (max-height: 540px) {
+  .cabecera {
+    padding: max(8px, env(safe-area-inset-top)) 14px 0;
+  }
+  .logo-cabecera-item {
+    height: 22px;
+    max-width: 58px;
+  }
+  .barra-logos-superiores {
+    max-width: 470px;
+  }
+  .logo-inst {
+    height: 26px;
+  }
+  .pastilla-filtro {
+    padding: 4px 10px;
+    font-size: 0.68rem;
+  }
+  .boton-cambiar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .boton-cambiar svg {
+    width: 19px;
+    height: 19px;
+  }
+  .pantalla-inicio {
+    padding: 10px 16px;
+  }
+  .tarjeta-inicio {
+    max-width: 470px;
+    min-height: auto;
+    max-height: 92dvh;
+    padding: 14px 22px;
+    border-radius: 22px;
+    gap: 4px;
+  }
+  .ilustracion-planeta {
+    width: 96px;
+    height: 78px;
+  }
+  .ilustracion-planeta::before {
+    width: 82px;
+    height: 82px;
+  }
+  .icono-planeta {
+    font-size: 3.2rem;
+  }
+  .estrella-portada {
+    font-size: 16px;
+  }
+  .subtitulo-portada {
+    font-size: 1.45rem;
+  }
+  .palabra-neon {
+    font-size: 2.55rem;
+  }
+  .descripcion-inicio {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    margin: 2px 0 4px;
+  }
+  .descripcion-inicio br {
+    display: none;
+  }
+  .boton-principal {
+    width: 78%;
+    padding: 8px 16px;
+    font-size: 1.35rem;
+  }
+  .controles {
+    gap: 7px;
+    padding: 0 14px max(10px, env(safe-area-inset-bottom));
+  }
+  .selector-marcos {
+    width: min(100%, 310px);
+    gap: 8px;
+  }
+  .opcion-marco {
+    padding: 5px 8px;
+    font-size: 1.02rem;
+  }
+  .boton-disparo {
+    width: 48px;
+    height: 48px;
+    border-width: 2.5px;
+  }
+  .boton-disparo span {
+    width: 38px;
+    height: 38px;
+  }
+  .acciones-resultado {
+    padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .boton-repetir,
+  .boton-compartir,
+  .boton-guardar {
+    padding: 6px 12px;
+    font-size: 1.05rem;
+  }
+  .tarjeta-compartir {
+    max-width: 460px;
+    padding: 12px 16px;
+    gap: 6px;
+  }
+  .botones-redes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .boton-x {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destello.disparar {
+    animation-duration: 0.01s;
+  }
+  .icono-planeta {
+    animation: none;
+  }
+}
