@@ -30,13 +30,13 @@ let musicTimer = null;
 const datosAnatomia = {
   toroide: {
     texto: "1. Toroide: Acumula cientos de miles de voltios en la cima y dispara rayos de plasma al aire.",
-    target: "0m 1.72m 0.2m",
-    orbita: "15deg 74deg 2.6m"
+    target: "0m 1.85m 0.1m",
+    orbita: "15deg 66deg 3.6m"
   },
   secundaria: {
     texto: "2. Bobina Secundaria: Miles de vueltas de alambre de cobre fino que elevan el voltaje por resonancia.",
-    target: "0.15m 0.25m 0.1m",
-    orbita: "45deg 78deg 3.0m"
+    target: "0.1m 0.35m 0.1m",
+    orbita: "38deg 76deg 3.9m"
   },
   primaria: {
     texto: "3. Bobina Primaria: Espiral gruesa de cobre que induce el campo magnético de alta frecuencia.",

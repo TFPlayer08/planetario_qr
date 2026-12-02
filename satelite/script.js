@@ -94,8 +94,8 @@ detectarImagenConus();
 const datosPartes = {
   paneles: {
     texto: "1. Paneles Solares: Alas fotovoltaicas articuladas que siguen al Sol para alimentar al satélite.",
-    target: "1.35m -0.15m 0.1m",
-    orbita: "25deg 75deg 3.8m"
+    target: "2.15m -0.05m 0.05m",
+    orbita: "12deg 70deg 4.9m"
   },
   antena: {
     texto: "2. Antena de Banda L: Plato parabólico de alta ganancia que transmite imágenes CONUS a la Tierra.",
@@ -605,12 +605,12 @@ if (conusModal) {
 function encuadrarSateliteCompleto(inmediato = false) {
   visor.setAttribute('camera-controls', '');
   visor.minCameraOrbit = "auto 35deg 2.4m";
-  visor.maxCameraOrbit = "auto 105deg 9.5m";
+  visor.maxCameraOrbit = "auto 105deg 11.5m";
   visor.minFieldOfView = "24deg";
-  visor.maxFieldOfView = "40deg";
+  visor.maxFieldOfView = "44deg";
   visor.cameraTarget = "0m -0.22m 0m";
-  visor.cameraOrbit = "28deg 74deg 9.4m";
-  visor.fieldOfView = "40deg";
+  visor.cameraOrbit = "28deg 74deg 11.4m";
+  visor.fieldOfView = "44deg";
   if (inmediato && typeof visor.jumpCameraToGoal === 'function') {
     visor.jumpCameraToGoal();
   }
