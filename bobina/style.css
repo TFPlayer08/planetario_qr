@@ -99,7 +99,7 @@ body.high-voltage-bg model-viewer {
   max-width: 92%;
   min-height: 42px;
   padding: 9px 15px;
-  margin-bottom: 44px;
+  margin-bottom: 66px;
   background: color-mix(in srgb, var(--color-secundario) 80%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
