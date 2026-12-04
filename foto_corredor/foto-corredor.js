@@ -9,19 +9,29 @@ const tituloPrincipal = document.querySelector('.titulo-principal');
 const btnVoltear = document.getElementById('btn-voltear');
 const btnTomarFoto = document.getElementById('btn-tomar-foto');
 const btnRepetir = document.getElementById('btn-repetir');
-const btnGuardar = document.getElementById('btn-guardar');
-const btnWhatsapp = document.getElementById('btn-whatsapp');
+const btnCompartir = document.getElementById('btn-compartir');
+const panelCompartir = document.getElementById('panel-compartir');
+const btnCerrarCompartir = document.getElementById('cerrar-compartir');
+const textoPublicacion = document.getElementById('texto-publicacion');
+const redInstagram = document.getElementById('red-instagram');
+const redFacebook = document.getElementById('red-facebook');
+const redWhatsapp = document.getElementById('red-whatsapp');
+const aviso = document.getElementById('aviso');
 
-// --- RUTAS DE TUS IMÁGENES ---
+const TEXTO_POR_DEFECTO = '¡Mira la foto que tomé en el Planetario Tuxtla! 🚀🌌✨ #PlanetarioTuxtla';
+let temporizadorAviso;
+
+// --- RUTAS DE LAS IMÁGENES 2D DEL ASTRONAUTA ---
 const RUTA_ASTRONAUTA_NORMAL = '../assets/base.png';
 const RUTA_ASTRONAUTA_PAZ = '../assets/signo-paz.png';
 
+// Precargar la versión del signo de paz para que el cambio sea instantáneo sin parpadeo
+const precargaPaz = new Image();
+precargaPaz.src = RUTA_ASTRONAUTA_PAZ;
+
 // --- AJUSTE FINO DE PROPORCIONES DEL ASTRONAUTA ---
-// Qué tan grande es el casco respecto al ancho de la cara (1.45 = igual o ligeramente más grande que la cabeza con cabello)
 const ESCALA_CASCO = 1.48;
-// Qué fracción del ancho total de la imagen PNG ocupa el casco (~58%)
-const PROPORCION_CASCO_IMG = 0.58;
-// Altura del centro del visor desde la parte superior de la imagen PNG (~20%)
+const PROPORCION_CASCO_IMG = 0.56;
 const POSICION_VISOR_Y = 0.20;
 
 // --- VARIABLES DE ESTADO ---
@@ -118,6 +128,25 @@ function suavizar(actual, objetivo, factor = 0.35) {
   return actual === null ? objetivo : actual + (objetivo - actual) * factor;
 }
 
+function puntoPoseVisible(pose, idx, m, minVis = 0.5) {
+  const lm = pose && pose[idx];
+  if (!lm) return null;
+  if (typeof lm.visibility === 'number' && lm.visibility < minVis) return null;
+  const pt = aPantalla(lm, m);
+  const enPantalla =
+    pt.x >= -m.anchoPantalla * 0.12 &&
+    pt.x <= m.anchoPantalla * 1.12 &&
+    pt.y >= -m.altoPantalla * 0.05 &&
+    pt.y <= m.altoPantalla * 1.04;
+  return enPantalla ? pt : null;
+}
+
+function promedioY(puntos) {
+  const validos = puntos.filter(Boolean);
+  if (validos.length === 0) return null;
+  return validos.reduce((acc, p) => acc + p.y, 0) / validos.length;
+}
+
 // --- 2. DETECCIÓN DEL SIGNO DE LA PAZ ✌️ ---
 function manoHaceSignoPaz(landmarks) {
   if (!landmarks) return false;
@@ -157,9 +186,21 @@ holistic.onResults((resultados) => {
     imgAstronauta.style.opacity = '1';
 
     const m = obtenerMetricasVideo();
+    const pose = tienePose ? resultados.poseLandmarks : null;
     let anchoCabezaPx = 0;
+    let altoCabezaPx = 0;
     let centroCabezaX = m.anchoPantalla * 0.5;
     let centroCabezaY = m.altoPantalla * 0.4;
+    let topCabezaY = null;
+    let distHombrosPx = 0;
+
+    if (pose) {
+      const hombroIzq = puntoPoseVisible(pose, 11, m, 0.4);
+      const hombroDer = puntoPoseVisible(pose, 12, m, 0.4);
+      if (hombroIzq && hombroDer) {
+        distHombrosPx = Math.hypot(hombroIzq.x - hombroDer.x, hombroIzq.y - hombroDer.y);
+      }
+    }
 
     if (tieneCara) {
       // Medición exacta del rostro (sienes 234-454 y frente-mentón 10-152)
@@ -170,64 +211,141 @@ holistic.onResults((resultados) => {
       const nariz   = aPantalla(resultados.faceLandmarks[1], m);
 
       const anchoCaraPx = Math.hypot(caraIzq.x - caraDer.x, caraIzq.y - caraDer.y);
-      const altoCaraPx  = Math.hypot(frente.x - menton.x, frente.y - menton.y);
+      altoCabezaPx = Math.hypot(frente.x - menton.x, frente.y - menton.y);
 
       // Usar el mayor evita que el astronauta se encoja si giras un poco la cabeza
-      anchoCabezaPx = Math.max(anchoCaraPx, altoCaraPx * 0.78);
+      anchoCabezaPx = Math.max(anchoCaraPx, altoCabezaPx * 0.78);
       centroCabezaX = nariz.x;
       centroCabezaY = (frente.y + menton.y) * 0.5;
-    } else if (tienePose) {
+      topCabezaY = frente.y - altoCabezaPx * 0.25;
+    } else if (pose) {
       // Respaldo cuando la persona está lejos y no se detecta malla facial detallada
-      const orejaIzq  = aPantalla(resultados.poseLandmarks[7], m);
-      const orejaDer  = aPantalla(resultados.poseLandmarks[8], m);
-      const hombroIzq = aPantalla(resultados.poseLandmarks[11], m);
-      const hombroDer = aPantalla(resultados.poseLandmarks[12], m);
-      const nariz     = aPantalla(resultados.poseLandmarks[0], m);
+      const orejaIzq  = aPantalla(pose[7], m);
+      const orejaDer  = aPantalla(pose[8], m);
+      const hombroIzq = aPantalla(pose[11], m);
+      const hombroDer = aPantalla(pose[12], m);
+      const nariz     = aPantalla(pose[0], m);
 
-      const distOrejasPx  = Math.hypot(orejaIzq.x - orejaDer.x, orejaIzq.y - orejaDer.y);
-      const distHombrosPx = Math.hypot(hombroIzq.x - hombroDer.x, hombroIzq.y - hombroDer.y);
+      const distOrejasPx = Math.hypot(orejaIzq.x - orejaDer.x, orejaIzq.y - orejaDer.y);
+      const distHombrosRaw = Math.hypot(hombroIzq.x - hombroDer.x, hombroIzq.y - hombroDer.y);
+      if (!distHombrosPx) distHombrosPx = distHombrosRaw;
 
-      anchoCabezaPx = Math.max(distOrejasPx, distHombrosPx * 0.42);
+      anchoCabezaPx = Math.max(distOrejasPx, distHombrosRaw * 0.42);
+      altoCabezaPx = anchoCabezaPx * 1.25;
       centroCabezaX = nariz.x;
       centroCabezaY = nariz.y;
+      topCabezaY = nariz.y - altoCabezaPx * 0.62;
     }
 
-    // 1. Calcular el ancho del astronauta para que el casco iguale o supere ligeramente tu cabeza
-    let anchoObjetivoPx = (anchoCabezaPx * ESCALA_CASCO) / PROPORCION_CASCO_IMG;
-    const minAnchoPx = Math.min(m.anchoPantalla, m.altoPantalla) * 0.16;
-    const maxAnchoPx = m.anchoPantalla * 0.95;
-    anchoObjetivoPx = Math.max(minAnchoPx, Math.min(maxAnchoPx, anchoObjetivoPx));
-
-    // 2. Calcular la altura real del astronauta según su proporción original
     const ratioAltoAncho = (imgAstronauta.naturalWidth > 0)
       ? (imgAstronauta.naturalHeight / imgAstronauta.naturalWidth)
-      : 1.55;
-    const altoObjetivoPx = anchoObjetivoPx * ratioAltoAncho;
+      : 1.77;
 
-    // 3. Elegir lado (con histéresis para evitar parpadeos al estar en el centro)
+    // Detectar si se ve el cuerpo completo (o gran parte del cuerpo) para igualar la estatura real
+    let modoCuerpoCompleto = false;
+    let altoCuerpoPx = null;
+    let basePiesY = null;
+
+    if (pose && topCabezaY !== null) {
+      const piesPts = [
+        puntoPoseVisible(pose, 29, m, 0.45),
+        puntoPoseVisible(pose, 30, m, 0.45),
+        puntoPoseVisible(pose, 31, m, 0.45),
+        puntoPoseVisible(pose, 32, m, 0.45)
+      ].filter(Boolean);
+
+      const tobillosPts = [
+        puntoPoseVisible(pose, 27, m, 0.45),
+        puntoPoseVisible(pose, 28, m, 0.45)
+      ].filter(Boolean);
+
+      const rodillasY = promedioY([
+        puntoPoseVisible(pose, 25, m, 0.5),
+        puntoPoseVisible(pose, 26, m, 0.5)
+      ]);
+
+      const caderasY = promedioY([
+        puntoPoseVisible(pose, 23, m, 0.55),
+        puntoPoseVisible(pose, 24, m, 0.55)
+      ]);
+
+      if (piesPts.length > 0) {
+        basePiesY = Math.max(...piesPts.map(p => p.y));
+        altoCuerpoPx = basePiesY - topCabezaY;
+        modoCuerpoCompleto = true;
+      } else if (tobillosPts.length > 0) {
+        const tobilloY = Math.max(...tobillosPts.map(p => p.y));
+        const alturaATobillo = tobilloY - topCabezaY;
+        altoCuerpoPx = alturaATobillo / 0.94;
+        basePiesY = topCabezaY + altoCuerpoPx;
+        modoCuerpoCompleto = true;
+      } else if (rodillasY !== null && (rodillasY - topCabezaY) > altoCabezaPx * 2.2) {
+        // Plano 3/4 (hasta rodillas ≈ 72% de la estatura total)
+        altoCuerpoPx = (rodillasY - topCabezaY) / 0.72;
+        modoCuerpoCompleto = true;
+      } else if (caderasY !== null && (caderasY - topCabezaY) > altoCabezaPx * 1.8) {
+        // Plano medio (hasta caderas ≈ 48% de la estatura total)
+        altoCuerpoPx = (caderasY - topCabezaY) / 0.48;
+        modoCuerpoCompleto = true;
+      }
+    }
+
+    // 1. Calcular tamaño objetivo (por estatura real en cuerpo completo, o por cabeza en selfie/plano cerrado)
+    let anchoObjetivoPx;
+    let altoObjetivoPx;
+
+    if (modoCuerpoCompleto && altoCuerpoPx > 80) {
+      // En base.png/signo-paz.png el astronauta (casco a botas) ocupa ~95.2% del alto total de la imagen
+      const maxAltoPantalla = m.altoPantalla * 1.15;
+      altoObjetivoPx = Math.min(maxAltoPantalla, altoCuerpoPx / 0.952);
+      anchoObjetivoPx = altoObjetivoPx / ratioAltoAncho;
+    } else {
+      anchoObjetivoPx = (anchoCabezaPx * ESCALA_CASCO) / PROPORCION_CASCO_IMG;
+      altoObjetivoPx = anchoObjetivoPx * ratioAltoAncho;
+    }
+
+    const minAnchoPx = Math.min(m.anchoPantalla, m.altoPantalla) * 0.14;
+    const maxAnchoPx = m.anchoPantalla * 0.95;
+    anchoObjetivoPx = Math.max(minAnchoPx, Math.min(maxAnchoPx, anchoObjetivoPx));
+    altoObjetivoPx = anchoObjetivoPx * ratioAltoAncho;
+
+    // 2. Elegir lado (con histéresis para evitar parpadeos al estar en el centro)
     if (centroCabezaX < m.anchoPantalla * 0.44) {
       ladoAstronauta = 'derecha';
     } else if (centroCabezaX > m.anchoPantalla * 0.56) {
       ladoAstronauta = 'izquierda';
     }
 
-    // 4. Posición horizontal al lado de la persona sin tapar el rostro
-    const separacionPx = (anchoCabezaPx * 0.68) + (anchoObjetivoPx * 0.42);
+    // 3. Posición horizontal al lado de la persona sin tapar el rostro ni el cuerpo
+    const mitadPersonaPx = modoCuerpoCompleto
+      ? Math.max(anchoCabezaPx * 0.72, distHombrosPx * 0.62)
+      : anchoCabezaPx * 0.68;
+    const separacionPx = mitadPersonaPx + (anchoObjetivoPx * 0.44);
     let leftObjetivoPx = (ladoAstronauta === 'derecha')
       ? centroCabezaX + separacionPx
       : centroCabezaX - separacionPx;
 
-    // Mantener siempre el casco visible dentro del encuadre
+    // Mantener siempre al astronauta visible dentro del encuadre
     leftObjetivoPx = Math.max(
-      m.anchoPantalla * 0.18,
-      Math.min(m.anchoPantalla * 0.82, leftObjetivoPx)
+      m.anchoPantalla * 0.16,
+      Math.min(m.anchoPantalla * 0.84, leftObjetivoPx)
     );
 
-    // 5. Alinear el visor del casco a la altura del rostro de la persona
-    let topObjetivoPx = centroCabezaY - (altoObjetivoPx * POSICION_VISOR_Y);
+    // 4. Posición vertical: en cuerpo completo alinear pies/casco; en selfie alinear visor al rostro
+    let topObjetivoPx;
+    if (modoCuerpoCompleto && basePiesY !== null) {
+      // Plantar las botas del astronauta (98.7% del alto de la imagen) al mismo nivel del piso que tus pies
+      topObjetivoPx = basePiesY - (altoObjetivoPx * 0.987);
+    } else if (modoCuerpoCompleto && topCabezaY !== null) {
+      // Alinear la corona del casco (~3.5% desde arriba) con la parte superior de tu cabeza
+      topObjetivoPx = topCabezaY - (altoObjetivoPx * 0.035);
+    } else {
+      topObjetivoPx = centroCabezaY - (altoObjetivoPx * POSICION_VISOR_Y);
+    }
+
     topObjetivoPx = Math.max(
-      -altoObjetivoPx * 0.08,
-      Math.min(m.altoPantalla - altoObjetivoPx * 0.35, topObjetivoPx)
+      -altoObjetivoPx * 0.10,
+      Math.min(m.altoPantalla - altoObjetivoPx * 0.30, topObjetivoPx)
     );
 
     // Suavizado ligero para evitar saltos entre frames
@@ -328,6 +446,7 @@ btnTomarFoto.addEventListener('click', () => {
 });
 
 btnRepetir.addEventListener('click', () => {
+  cerrarPanelCompartir();
   canvasFoto.classList.add('oculto');
   vistaRevision.classList.add('oculto');
 
@@ -338,47 +457,130 @@ btnRepetir.addEventListener('click', () => {
   imgAstronauta.classList.remove('oculto');
 });
 
-// --- 5. GUARDAR Y COMPARTIR EN WHATSAPP ---
+// --- 5. COMPARTIR EN INSTAGRAM, FACEBOOK Y WHATSAPP (IGUAL QUE foto_astronauta) ---
+function mostrarAviso(texto) {
+  if (!aviso) return;
+  aviso.textContent = texto;
+  aviso.hidden = false;
+  clearTimeout(temporizadorAviso);
+  temporizadorAviso = setTimeout(() => {
+    aviso.hidden = true;
+  }, 3200);
+}
+
 function obtenerArchivoFoto() {
   return new Promise((resolve) => {
     canvasFoto.toBlob((blob) => {
-      const archivo = new File([blob], 'Planetario-Tuxtla.png', { type: 'image/png' });
+      if (!blob) {
+        resolve(null);
+        return;
+      }
+      const archivo = new File([blob], 'foto-corredor-planetario-tuxtla.png', { type: 'image/png' });
       resolve(archivo);
     }, 'image/png');
   });
 }
 
-btnGuardar.addEventListener('click', () => {
+function descargarFoto() {
   const dataURL = canvasFoto.toDataURL('image/png');
   const link = document.createElement('a');
-  link.download = `Planetario-Tuxtla-${Date.now()}.png`;
+  link.download = `foto-planetario-tuxtla-${new Date().toISOString().slice(0, 10)}.png`;
   link.href = dataURL;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-});
+}
 
-btnWhatsapp.addEventListener('click', async () => {
-  const textoMensaje = "¡Mira la foto que tomé en el Planetario Tuxtla!! Visítanos también 🚀🌌";
+function obtenerTextoPublicacion() {
+  const base = (textoPublicacion?.value || TEXTO_POR_DEFECTO).trim();
+  if (!base) return TEXTO_POR_DEFECTO;
+  if (!/planetario\s+tuxtla/i.test(base)) {
+    return `${base} — Planetario Tuxtla`;
+  }
+  return base;
+}
 
+async function copiarTextoPortapapeles(texto) {
   try {
-    const archivoFoto = await obtenerArchivoFoto();
-    if (navigator.canShare && navigator.canShare({ files: [archivoFoto] })) {
-      await navigator.share({
-        files: [archivoFoto],
-        title: 'Planetario Tuxtla',
-        text: textoMensaje
-      });
-      return;
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(texto);
+      return true;
     }
+  } catch (e) {
+    // Continuar con alternativa
+  }
+  return false;
+}
+
+async function compartirConArchivoNativo(texto) {
+  if (!navigator.share) return false;
+  try {
+    const archivo = await obtenerArchivoFoto();
+    if (!archivo) return false;
+    const datosShare = {
+      title: 'Planetario Tuxtla',
+      text: texto,
+      files: [archivo]
+    };
+    if (!navigator.canShare || navigator.canShare(datosShare) || navigator.canShare({ files: [archivo] })) {
+      await navigator.share(datosShare);
+      return true;
+    }
+    return false;
   } catch (err) {
-    console.warn("Compartir nativo cancelado o no disponible:", err);
+    if (err && err.name === 'AbortError') return true;
+    return false;
+  }
+}
+
+function abrirPanelCompartir() {
+  if (!panelCompartir) return;
+  if (textoPublicacion && !textoPublicacion.value.trim()) {
+    textoPublicacion.value = TEXTO_POR_DEFECTO;
+  }
+  panelCompartir.hidden = false;
+  btnCompartir?.setAttribute('aria-expanded', 'true');
+}
+
+function cerrarPanelCompartir() {
+  if (!panelCompartir) return;
+  panelCompartir.hidden = true;
+  btnCompartir?.setAttribute('aria-expanded', 'false');
+}
+
+async function compartirEnRed(red) {
+  const texto = obtenerTextoPublicacion();
+  await copiarTextoPortapapeles(texto);
+
+  const compartido = await compartirConArchivoNativo(texto);
+  if (compartido) {
+    cerrarPanelCompartir();
+    return;
   }
 
-  btnGuardar.click();
-  const urlWa = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoMensaje)}`;
-  window.open(urlWa, '_blank');
+  descargarFoto();
+  cerrarPanelCompartir();
+
+  if (red === 'instagram') {
+    window.open('https://www.instagram.com/', '_blank', 'noopener');
+    mostrarAviso('Foto descargada y texto copiado. ¡Compártela en Instagram!');
+  } else if (red === 'facebook') {
+    window.open(`https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    mostrarAviso('Foto descargada y texto copiado. ¡Compártela en Facebook!');
+  } else if (red === 'whatsapp') {
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    mostrarAviso('Foto descargada y texto listo para enviar por WhatsApp.');
+  }
+}
+
+btnCompartir?.addEventListener('click', abrirPanelCompartir);
+btnCerrarCompartir?.addEventListener('click', cerrarPanelCompartir);
+panelCompartir?.addEventListener('click', (ev) => {
+  if (ev.target === panelCompartir) cerrarPanelCompartir();
 });
+redInstagram?.addEventListener('click', () => compartirEnRed('instagram'));
+redFacebook?.addEventListener('click', () => compartirEnRed('facebook'));
+redWhatsapp?.addEventListener('click', () => compartirEnRed('whatsapp'));
 
 // --- INICIO DESDE LA CARTA DE BIENVENIDA ---
 const welcomeView = document.getElementById('welcome-view');

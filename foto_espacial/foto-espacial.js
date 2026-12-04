@@ -27,10 +27,9 @@ const botonGuardar = $('#guardar-foto');
 const panelCompartir = $('#panel-compartir');
 const botonCerrarCompartir = $('#cerrar-compartir');
 const textoPublicacion = $('#texto-publicacion');
-const redNativo = $('#red-nativo');
-const redWhatsapp = $('#red-whatsapp');
+const redInstagram = $('#red-instagram');
 const redFacebook = $('#red-facebook');
-const redX = $('#red-x');
+const redWhatsapp = $('#red-whatsapp');
 const btnFiltro = $('#btn-filtro');
 const errorTexto = $('#mensaje-error');
 const fotoCapturada = $('#foto-capturada');
@@ -45,13 +44,13 @@ imgAstronautaGlobos.src = 'img/astronauta-globos.png';
 const disenos = {
   explorador: {
     titulo: ['¡Mira, estoy en el', 'Planetario Tuxtla!'],
-    color: '#8cf5ff',
-    acento: '#b833ff'
+    color: '#a5f3fc',
+    acento: '#2563eb'
   },
   familia: {
     titulo: ['¡Nuestra familia es', 'de otro planeta!'],
-    color: '#9effd9',
-    acento: '#ffbe55'
+    color: '#a5f3fc',
+    acento: '#38bdf8'
   }
 };
 
@@ -1090,20 +1089,25 @@ function bordeEspacial(c, w, h, color, acento, estilo = 'explorador') {
 
   c.save();
 
-  // 1. Marco exterior degradado con resplandor suave
+  // 1. Marco exterior degradado con resplandor suave (Cosmos Azul Eléctrico)
+  const colNeon = '#38bdf8';
+  const colPrim = '#2563eb';
+  const colLuz = '#a5f3fc';
   const gradMarco = c.createLinearGradient(x0, y0, x1, y1);
   if (estilo === 'galaxia') {
-    gradMarco.addColorStop(0, '#ff2be2');
-    gradMarco.addColorStop(0.35, '#a855f7');
-    gradMarco.addColorStop(0.7, '#38bdf8');
-    gradMarco.addColorStop(1, '#ff7af0');
+    gradMarco.addColorStop(0, colNeon);
+    gradMarco.addColorStop(0.35, colPrim);
+    gradMarco.addColorStop(0.7, colLuz);
+    gradMarco.addColorStop(1, colNeon);
   } else {
-    gradMarco.addColorStop(0, '#7ce8ff');
-    gradMarco.addColorStop(0.5, '#a855f7');
-    gradMarco.addColorStop(1, '#7ce8ff');
+    gradMarco.addColorStop(0, colLuz);
+    gradMarco.addColorStop(0.5, colPrim);
+    gradMarco.addColorStop(1, colLuz);
   }
 
-  c.shadowColor = estilo === 'galaxia' ? 'rgba(255, 43, 226, 0.55)' : 'rgba(124, 232, 255, 0.5)';
+  c.shadowColor = estilo === 'galaxia'
+    ? 'rgba(56, 189, 248, 0.55)'
+    : 'rgba(165, 243, 252, 0.5)';
   c.shadowBlur = 10;
   c.strokeStyle = gradMarco;
   c.globalAlpha = 0.78;
@@ -1196,8 +1200,8 @@ function arcoFamiliarAbierto(c, w, h) {
   c.save();
   brillo(c, w * 0.14, h * 0.12, w * 0.28, '56, 189, 248', 0.25);
   brillo(c, w * 0.86, h * 0.12, w * 0.28, '250, 204, 21', 0.22);
-  brillo(c, w * 0.14, h * 0.82, w * 0.3, '184, 51, 255', 0.25);
-  brillo(c, w * 0.86, h * 0.82, w * 0.3, '255, 43, 226', 0.25);
+  brillo(c, w * 0.14, h * 0.82, w * 0.3, '37, 99, 235', 0.25);
+  brillo(c, w * 0.86, h * 0.82, w * 0.3, '56, 189, 248', 0.25);
 
   // Constelación curva superior que conecta de lado a lado sin encerrar a las personas
   constelacion(
@@ -1312,8 +1316,10 @@ function titulosFoto(c, w, h, datos) {
   c.textAlign = 'center';
   c.textBaseline = 'middle';
   c.lineJoin = 'round';
-  c.strokeStyle = 'rgba(8, 10, 30, 0.78)';
-  c.shadowColor = sinFiltroColor ? 'rgba(0, 0, 0, 0.65)' : 'rgba(184, 51, 255, 0.55)';
+  c.strokeStyle = 'rgba(7, 18, 38, 0.78)';
+  c.shadowColor = sinFiltroColor
+    ? 'rgba(0, 0, 0, 0.65)'
+    : 'rgba(37, 99, 235, 0.55)';
   c.shadowBlur = sinFiltroColor ? 8 : 14;
 
   if (esHorizontal) {
@@ -1422,17 +1428,17 @@ function decoraciones(c, w, h, tiempo, permitirImg = true) {
 
 function fondoDemostracion(c, w, h, tiempo) {
   const g = c.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, '#070d2a');
-  g.addColorStop(0.54, '#24184e');
-  g.addColorStop(1, '#091f3d');
+  g.addColorStop(0, '#071226');
+  g.addColorStop(0.54, '#172e59');
+  g.addColorStop(1, '#0f1f3d');
   c.fillStyle = g;
   c.fillRect(0, 0, w, h);
-  brillo(c, w * 0.88, h * 0.25, w * 0.62, '140, 58, 235', 0.34);
-  brillo(c, w * 0.14, h * 0.78, w * 0.64, '45, 155, 235', 0.3);
+  brillo(c, w * 0.88, h * 0.25, w * 0.62, '37, 99, 235', 0.34);
+  brillo(c, w * 0.14, h * 0.78, w * 0.64, '165, 243, 252', 0.3);
 
   estrellas.forEach((estrella) => {
     const op = 0.25 + 0.35 * (1 + Math.sin(tiempo * 0.002 + estrella.fase)) * 0.5;
-    c.fillStyle = `rgba(225, 247, 255, ${op})`;
+    c.fillStyle = `rgba(203, 213, 225, ${op})`;
     c.beginPath();
     c.arc(estrella.x * w, estrella.y * h, estrella.r, 0, Math.PI * 2);
     c.fill();
@@ -1524,7 +1530,7 @@ function mostrarAviso(mensaje) {
   }, 3000);
 }
 
-const iconoCamaraBtn = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="12" cy="13.5" r="3.6" fill="#b833ff"/></svg>';
+const iconoCamaraBtn = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="12" cy="13.5" r="3.6" fill="var(--color-primario)"/></svg>';
 
 async function encenderCamara() {
   if (cambiandoCamara) return;
@@ -1738,17 +1744,34 @@ function cerrarPanelCompartir() {
   botonCompartir?.setAttribute('aria-expanded', 'false');
 }
 
-redNativo?.addEventListener('click', async () => {
+async function compartirEnRed(red) {
   const texto = obtenerTextoPublicacion();
   await copiarTextoPortapapeles(texto);
+
   const compartido = await compartirConArchivoNativo(texto);
   if (compartido) {
     cerrarPanelCompartir();
-  } else {
-    descargarFoto();
-    mostrarAviso('Texto copiado y foto descargada lista para compartir.');
+    return;
   }
-});
+
+  descargarFoto();
+  cerrarPanelCompartir();
+
+  if (red === 'instagram') {
+    window.open('https://www.instagram.com/', '_blank', 'noopener');
+    mostrarAviso('Foto descargada y texto copiado. ¡Compártela en Instagram!');
+  } else if (red === 'facebook') {
+    window.open(`https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    mostrarAviso('Foto descargada y texto copiado. ¡Compártela en Facebook!');
+  } else if (red === 'whatsapp') {
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    mostrarAviso('Foto descargada y texto listo para enviar por WhatsApp.');
+  }
+}
+
+redInstagram?.addEventListener('click', () => compartirEnRed('instagram'));
+redFacebook?.addEventListener('click', () => compartirEnRed('facebook'));
+redWhatsapp?.addEventListener('click', () => compartirEnRed('whatsapp'));
 
 botonCompartir?.addEventListener('click', abrirPanelCompartir);
 botonCerrarCompartir?.addEventListener('click', cerrarPanelCompartir);

@@ -554,10 +554,10 @@ function dibujarMiniFasesPortada() {
     const ly = -0.08;
     const lz = -Math.cos(ang);
 
-    // Resplandor exterior suave alrededor de cada mini luna
+    // Resplandor exterior suave alrededor de cada mini luna (Cosmos Azul Eléctrico)
     const halo = ctx.createRadialGradient(cx, cy, r * 0.6, cx, cy, r * 1.38);
-    halo.addColorStop(0, 'rgba(216, 180, 254, 0.28)');
-    halo.addColorStop(1, 'rgba(216, 180, 254, 0)');
+    halo.addColorStop(0, 'rgba(125, 211, 252, 0.28)');
+    halo.addColorStop(1, 'rgba(125, 211, 252, 0)');
     ctx.fillStyle = halo;
     ctx.beginPath();
     ctx.arc(cx, cy, r * 1.38, 0, Math.PI * 2);
@@ -616,7 +616,7 @@ function dibujarMiniFasesPortada() {
     ctx.drawImage(temp, cx - r, cy - r);
 
     // Contorno luminoso fino para definir cada luna
-    ctx.strokeStyle = 'rgba(216, 195, 255, 0.45)';
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
     ctx.lineWidth = 1.1;
     ctx.beginPath();
     ctx.arc(cx, cy, r - 0.5, 0, Math.PI * 2);

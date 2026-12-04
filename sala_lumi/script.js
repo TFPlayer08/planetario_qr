@@ -283,6 +283,22 @@ const datosCamaraHotspots = {
   }
 };
 
+const barraLogos = document.querySelector('.barra-logos-hud');
+
+function actualizarOpacidadLogos() {
+  if (!barraLogos || typeof visor.getCameraOrbit !== 'function') return;
+  const orbit = visor.getCameraOrbit();
+  const fov = typeof visor.getFieldOfView === 'function' ? visor.getFieldOfView() : 39;
+
+  const zoomRadio = Math.max(0, Math.min(1, (8.0 - orbit.radius) / (8.0 - 2.4)));
+  const zoomFov = Math.max(0, Math.min(1, (38.5 - fov) / (38.5 - 22)));
+  const nivelZoom = Math.max(zoomRadio, zoomFov);
+
+  barraLogos.style.opacity = (1 - nivelZoom * 0.88).toFixed(3);
+}
+
+visor.addEventListener('camera-change', actualizarOpacidadLogos);
+
 function encuadrarEspectroCompleto(inmediato = false) {
   visor.setAttribute('camera-controls', '');
   visor.minCameraOrbit = "auto 45deg 2.2m";
@@ -295,6 +311,7 @@ function encuadrarEspectroCompleto(inmediato = false) {
   if (inmediato && typeof visor.jumpCameraToGoal === 'function') {
     visor.jumpCameraToGoal();
   }
+  actualizarOpacidadLogos();
 }
 
 function bloquearCamaraEnPunto(target, orbita, fov = "38deg") {

@@ -11,12 +11,12 @@ body {
   width: 100vw;
   overflow: hidden;
   font-family: 'Jersey 10', system-ui, sans-serif;
-  background: #000000;
-  color: #ffffff;
+  background: var(--color-fondo-base);
+  color: var(--color-texto);
   position: relative;
 }
 
-/* --- 1. VISOR 3D A PANTALLA COMPLETA (NUNCA SE CORTA EN NEGRO AL HACER ZOOM) --- */
+/* --- 1. VISOR 3D A PANTALLA COMPLETA --- */
 model-viewer {
   position: fixed;
   inset: 0;
@@ -24,7 +24,7 @@ model-viewer {
   height: 100dvh;
   z-index: 1;
   touch-action: none;
-  background: radial-gradient(circle at 50% 42%, #140826 0%, #090314 54%, #000000 88%);
+  background: radial-gradient(circle at 50% 42%, var(--color-superficie) 0%, var(--color-fondo) 54%, var(--color-fondo-base) 88%);
   --poster-color: transparent;
   --min-hotspot-opacity: 1;
   --max-hotspot-opacity: 1;
@@ -35,9 +35,9 @@ model-viewer {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 2px solid #C744FF;
-  background: rgba(8, 4, 15, 0.94);
-  color: #FFFFFF;
+  border: 2px solid var(--color-primario);
+  background: color-mix(in srgb, var(--color-fondo) 94%, transparent);
+  color: var(--color-texto);
   font-family: 'Jersey 10', sans-serif;
   font-size: 1.2rem;
   cursor: pointer;
@@ -46,29 +46,29 @@ model-viewer {
   justify-content: center;
   opacity: 1 !important;
   visibility: visible !important;
-  box-shadow: 0 0 12px rgba(199, 68, 255, 0.85);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-primario) 85%, transparent);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hotspot:hover,
 .hotspot.selected {
   transform: scale(1.18);
-  box-shadow: 0 0 18px #C744FF;
+  box-shadow: 0 0 18px var(--color-primario);
 }
 
-/* --- BURBUJA MORADA TRANSLÚCIDA AL HACER CLICK EN 1-3 (MÁS ARRIBA Y CERCA DEL MODELO) --- */
+/* --- BURBUJA TRANSLÚCIDA AL HACER CLICK EN 1-3 --- */
 .zoom-bubble {
   align-self: center;
   width: 280px;
   max-width: 92%;
   min-height: 42px;
   padding: 9px 15px;
-  margin-bottom: 108px;
-  background: rgba(155, 42, 220, 0.8);
+  margin-bottom: 72px;
+  background: color-mix(in srgb, var(--color-secundario) 80%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: 20px 20px 6px 20px;
-  box-shadow: 0 4px 16px rgba(155, 42, 220, 0.38);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-secundario) 38%, transparent);
   display: flex;
   align-items: center;
   pointer-events: none;
@@ -91,16 +91,16 @@ model-viewer {
 }
 
 #zoom-bubble-text {
-  font-family: 'Jersey 10', sans-serif;
-  font-size: 1.08rem;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-caption);
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.95);
+  color: color-mix(in srgb, var(--color-texto) 95%, transparent);
   text-align: left;
-  line-height: 1.15;
-  letter-spacing: 0.35px;
+  line-height: 1.18;
+  letter-spacing: 0.4px;
 }
 
-/* --- 2. CONTROLES INFERIORES 100% TRANSPARENTES (SIN SOMBRA NI RECUADRO BORROSO) --- */
+/* --- 2. CONTROLES INFERIORES 100% TRANSPARENTES --- */
 .hud-footer {
   position: fixed;
   bottom: 0;
@@ -109,7 +109,7 @@ model-viewer {
   z-index: 10;
   width: 100%;
   max-width: 400px;
-  padding: 10px 16px 18px;
+  padding: 10px 16px max(18px, env(safe-area-inset-bottom));
   background: transparent;
   display: flex;
   flex-direction: column;
@@ -129,13 +129,15 @@ model-viewer {
   width: 286px;
   max-width: 100%;
   margin-bottom: 14px;
-  font-family: 'Jersey 10', sans-serif;
-  font-size: 1.08rem;
-  color: rgba(243, 232, 255, 0.94);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-caption);
+  color: color-mix(in srgb, var(--color-texto-suave) 94%, transparent);
   text-align: center;
-  line-height: 1.15;
+  line-height: 1.18;
   letter-spacing: 0.4px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 10px rgba(199, 68, 255, 0.4);
+  text-shadow:
+    0 2px 8px color-mix(in srgb, var(--color-sombra) 95%, transparent),
+    0 0 10px color-mix(in srgb, var(--color-primario) 40%, transparent);
   padding: 0 6px;
 }
 
@@ -144,10 +146,10 @@ model-viewer {
   width: 268px;
   max-width: 100%;
   border-radius: 20px;
-  background: rgba(14, 7, 28, 0.75);
+  background: color-mix(in srgb, var(--color-superficie) 75%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid color-mix(in srgb, var(--color-borde) 28%, transparent);
   padding: 7px 14px 9px;
   display: flex;
   flex-direction: column;
@@ -162,16 +164,18 @@ model-viewer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--fuente-texto);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color-texto) 92%, transparent);
 }
 
 .tx-bar-bg {
   width: 100%;
   height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--color-texto) 12%, transparent);
   overflow: hidden;
 }
 
@@ -179,14 +183,14 @@ model-viewer {
   width: 0%;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #C744FF 0%, #1d7dfa 100%);
-  box-shadow: 0 0 12px rgba(199, 68, 255, 0.9);
+  background: linear-gradient(90deg, var(--color-primario) 0%, var(--color-acento-azul) 100%);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-primario) 90%, transparent);
   transition: width 0.15s linear;
 }
 
-/* 2 Botones Píldora Figma Reducidos a Tamaño Medio-Compacto: Escaner y Transmitir */
+/* 2 Botones Píldora Homologados: Escaner y Transmitir */
 .control-dock {
-  width: 236px;
+  width: 256px;
   max-width: 100%;
   display: flex;
   justify-content: space-between;
@@ -196,16 +200,16 @@ model-viewer {
 
 .ctrl-btn {
   flex: 1;
-  height: 36px;
-  border-radius: 999px;
-  font-family: 'Jersey 10', sans-serif;
-  font-size: 1.12rem;
+  height: var(--alto-btn-hud);
+  border-radius: var(--radio-btn);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-btn-hud);
   font-weight: 400;
-  color: #FFFFFF;
-  background: rgba(199, 68, 255, 0.68);
+  color: var(--color-texto);
+  background: color-mix(in srgb, var(--color-primario-oscuro) 82%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid transparent;
+  border: 1.5px solid color-mix(in srgb, var(--color-borde) 30%, transparent);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -216,29 +220,29 @@ model-viewer {
 }
 
 .ctrl-btn.primary-btn {
-  background: #C744FF;
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 0 14px rgba(199, 68, 255, 0.5);
+  background: linear-gradient(100deg, var(--color-primario), var(--color-secundario));
+  border: 2px solid var(--color-texto);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-primario) 50%, transparent);
 }
 
 .ctrl-btn.active-scan,
 .ctrl-btn.active-transmit {
-  background: #C744FF;
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 0 18px rgba(199, 68, 255, 0.85);
+  background: linear-gradient(100deg, var(--color-primario), var(--color-secundario));
+  border: 2px solid var(--color-texto);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-primario) 85%, transparent);
 }
 
-/* --- TEXTO INFERIOR (JetBrains Mono Regular 11px, 150%, #FFFFFF 57%) --- */
+/* --- TEXTO INFERIOR --- */
 .helper-text {
   width: 295px;
   max-width: 100%;
   min-height: 24px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 150%;
-  color: rgba(255, 255, 255, 0.65);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-helper);
+  font-weight: 600;
+  line-height: 1.38;
+  color: color-mix(in srgb, var(--color-texto-suave) 82%, transparent);
+  text-shadow: 0 1px 4px color-mix(in srgb, var(--color-sombra) 90%, transparent);
   text-align: center;
 }
 
@@ -247,7 +251,7 @@ model-viewer {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(0, 0, 0, 0.82);
+  background: color-mix(in srgb, var(--color-sombra) 82%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
@@ -269,15 +273,15 @@ model-viewer {
 .conus-modal-card {
   width: 100%;
   max-width: 350px;
-  background: #0d0618;
-  border: 2px solid #C744FF;
+  background: var(--color-fondo);
+  border: 2px solid var(--color-primario);
   border-radius: 24px;
   padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 0 30px rgba(199, 68, 255, 0.45);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--color-primario) 45%, transparent);
 }
 
 .conus-modal-header {
@@ -288,16 +292,17 @@ model-viewer {
 }
 
 .conus-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: #e9d5ff;
+  font-family: var(--fuente-texto);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-texto-suave);
   letter-spacing: 0.4px;
 }
 
 .conus-close-x {
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--color-texto) 10%, transparent);
   border: none;
-  color: #ffffff;
+  color: var(--color-texto);
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -312,8 +317,8 @@ model-viewer {
   width: 100%;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(199, 68, 255, 0.4);
-  background: #000000;
+  border: 1px solid color-mix(in srgb, var(--color-primario) 40%, transparent);
+  background: var(--color-fondo-base);
   max-height: 52dvh;
   display: flex;
   align-items: center;
@@ -329,28 +334,30 @@ model-viewer {
 }
 
 .conus-caption {
-  font-family: 'Jersey 10', sans-serif;
+  font-family: var(--fuente-titulo);
   font-size: 1.2rem;
-  color: #ffffff;
+  color: var(--color-texto);
   text-align: center;
   line-height: 1.15;
   letter-spacing: 0.4px;
-  background: rgba(199, 68, 255, 0.18);
-  border: 1px solid rgba(199, 68, 255, 0.4);
+  background: color-mix(in srgb, var(--color-primario) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primario) 40%, transparent);
   border-radius: 14px;
   padding: 8px 12px;
   width: 100%;
 }
 
 .conus-close-btn {
-  width: 150px;
-  height: 44px;
-  border-radius: 999px;
-  background: #C744FF;
-  border: 2px solid #FFFFFF;
-  color: #FFFFFF;
-  font-family: 'Jersey 10', sans-serif;
-  font-size: 1.35rem;
+  min-width: 150px;
+  height: var(--alto-btn-principal);
+  padding: 0 24px;
+  border-radius: var(--radio-btn);
+  background: linear-gradient(100deg, var(--color-primario), var(--color-secundario));
+  border: 2px solid var(--color-texto);
+  color: var(--color-texto);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-btn-principal);
+  letter-spacing: 0.6px;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(199, 68, 255, 0.55);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-primario) 55%, transparent);
 }

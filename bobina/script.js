@@ -15,6 +15,21 @@ const btnPower = document.querySelector('#btn-power');
 const btnTube = document.querySelector('#btn-tube');
 const btnMusic = document.querySelector('#btn-music');
 const hotspots = document.querySelectorAll('.hotspot');
+const barraLogos = document.querySelector('.barra-logos-hud');
+
+function actualizarOpacidadLogos() {
+  if (!barraLogos || typeof visor.getCameraOrbit !== 'function') return;
+  const orbit = visor.getCameraOrbit();
+  const fov = typeof visor.getFieldOfView === 'function' ? visor.getFieldOfView() : 39;
+
+  const zoomRadio = Math.max(0, Math.min(1, (8.6 - orbit.radius) / (8.6 - 2.4)));
+  const zoomFov = Math.max(0, Math.min(1, (38.5 - fov) / (38.5 - 22)));
+  const nivelZoom = Math.max(zoomRadio, zoomFov);
+
+  barraLogos.style.opacity = (1 - nivelZoom * 0.88).toFixed(3);
+}
+
+visor.addEventListener('camera-change', actualizarOpacidadLogos);
 
 const TEXTO_DEFAULT_CAPTION = "¿Sabías que la bobina de Tesla enciende focos sin cables con su campo eléctrico?";
 
@@ -30,13 +45,13 @@ let musicTimer = null;
 const datosAnatomia = {
   toroide: {
     texto: "1. Toroide: Acumula cientos de miles de voltios en la cima y dispara rayos de plasma al aire.",
-    target: "0m 1.85m 0.1m",
-    orbita: "15deg 66deg 3.6m"
+    target: "0m 1.72m 0.2m",
+    orbita: "15deg 74deg 2.6m"
   },
   secundaria: {
     texto: "2. Bobina Secundaria: Miles de vueltas de alambre de cobre fino que elevan el voltaje por resonancia.",
-    target: "0.1m 0.35m 0.1m",
-    orbita: "38deg 76deg 3.9m"
+    target: "0.15m 0.25m 0.1m",
+    orbita: "45deg 78deg 3.0m"
   },
   primaria: {
     texto: "3. Bobina Primaria: Espiral gruesa de cobre que induce el campo magnético de alta frecuencia.",
@@ -360,6 +375,7 @@ function encuadrarBobinaCompleta(inmediato = false) {
   if (inmediato && typeof visor.jumpCameraToGoal === 'function') {
     visor.jumpCameraToGoal();
   }
+  actualizarOpacidadLogos();
 }
 
 function bloquearCamaraEnPunto(target, orbita, fov = "38deg") {

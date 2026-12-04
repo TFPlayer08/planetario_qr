@@ -1,0 +1,101 @@
+/* ============================================================================
+   PLANETARIO TUXTLA · TEMA UNIVERSAL (COSMOS AZUL ELÉCTRICO)
+   ============================================================================
+   Paleta oficial única y tokens de tipografía, logos y botones compartidos por
+   todas las experiencias (entrada, bobina, sala_lumi, satelite, hoyo_negro,
+   marcador_luna, foto_astronauta, foto_corredor, foto_espacial).
+   ============================================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* 1. Colores principales de marca (Cosmos Azul Eléctrico) */
+  --color-primario: #2563eb;
+  --color-secundario: #0284c7;
+  --color-primario-oscuro: #1e3a8a;
+  --color-acento-neon: #38bdf8;
+  --color-acento-luz: #a5f3fc;
+  --color-acento-azul: #6366f1;
+
+  /* 2. Fondos y superficies */
+  --color-fondo-base: #020617;
+  --color-fondo: #071226;
+  --color-superficie: #0f1f3d;
+  --color-superficie-clara: #172e59;
+
+  /* 3. Bordes y tipografía */
+  --color-borde: #7dd3fc;
+  --color-texto: #ffffff;
+  --color-texto-suave: #cbd5e1;
+
+  /* 4. Semánticos y utilidades */
+  --color-error: #ff5c8a;
+  --color-exito: #25d366;
+  --color-social-fb: #2563eb;
+  --color-social-x: #1e293b;
+  --color-sombra: #000000;
+
+  /* 5. Extras científicos (Espectro electromagnético Sala Lumi) */
+  --espectro-ir-centro: #24071d;
+  --espectro-ir-medio: #0e0311;
+  --espectro-uv-centro: #280846;
+  --espectro-uv-medio: #110322;
+  --espectro-xray-centro: #062130;
+  --espectro-xray-medio: #030e17;
+
+  /* 6. Tokens homogéneos de tipografía y botones (referencia: foto_astronauta) */
+  --fuente-titulo: 'Jersey 10', sans-serif;
+  --fuente-texto: 'Nunito', sans-serif;
+
+  --tam-subtitulo-portada: clamp(2.15rem, 8vw, 2.55rem);
+  --tam-titulo-neon: clamp(3.6rem, 14.5vw, 4.45rem);
+  --tam-descripcion: 0.88rem;
+  --tam-caption: 1.12rem;
+  --tam-helper: 0.76rem;
+
+  --tam-btn-principal: 1.45rem;
+  --tam-btn-hud: 1.12rem;
+  --alto-btn-principal: 44px;
+  --alto-btn-hud: 38px;
+  --radio-btn: 999px;
+}
+
+/* ============================================================================
+   BARRA DE LOGOS INSTITUCIONALES (SUPERIOR FIJA EN VISORES 3D)
+   ============================================================================ */
+.barra-logos-hud {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  width: min(calc(100% - 28px), 355px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 6px;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.16s ease-out;
+  will-change: opacity;
+}
+
+.barra-logos-hud .logo-inst {
+  height: 36px;
+  width: auto;
+  max-width: 44%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--color-sombra) 70%, transparent));
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .barra-logos-hud {
+    top: max(8px, env(safe-area-inset-top));
+    gap: 18px;
+  }
+  .barra-logos-hud .logo-inst {
+    height: 24px;
+  }
+}

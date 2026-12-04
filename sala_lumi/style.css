@@ -11,12 +11,12 @@ body {
   width: 100vw;
   overflow: hidden;
   font-family: 'Jersey 10', system-ui, sans-serif;
-  background: #000000;
-  color: #ffffff;
+  background: var(--color-fondo-base);
+  color: var(--color-texto);
   position: relative;
 }
 
-/* --- 1. VISOR 3D A PANTALLA COMPLETA (NUNCA SE CORTA EN NEGRO AL HACER ZOOM) --- */
+/* --- 1. VISOR 3D A PANTALLA COMPLETA --- */
 model-viewer {
   position: fixed;
   inset: 0;
@@ -24,7 +24,7 @@ model-viewer {
   height: 100dvh;
   z-index: 1;
   touch-action: none;
-  background: radial-gradient(circle at 50% 42%, #140826 0%, #090314 54%, #000000 88%);
+  background: radial-gradient(circle at 50% 42%, var(--color-superficie) 0%, var(--color-fondo) 54%, var(--color-fondo-base) 88%);
   --poster-color: transparent;
   --min-hotspot-opacity: 1;
   --max-hotspot-opacity: 1;
@@ -32,25 +32,25 @@ model-viewer {
 }
 
 body.theme-ir model-viewer {
-  background: radial-gradient(circle at 50% 42%, #24071d 0%, #0e0311 54%, #000000 88%);
+  background: radial-gradient(circle at 50% 42%, var(--espectro-ir-centro) 0%, var(--espectro-ir-medio) 54%, var(--color-fondo-base) 88%);
 }
 body.theme-visible model-viewer {
-  background: radial-gradient(circle at 50% 42%, #140826 0%, #090314 54%, #000000 88%);
+  background: radial-gradient(circle at 50% 42%, var(--color-superficie) 0%, var(--color-fondo) 54%, var(--color-fondo-base) 88%);
 }
 body.theme-uv model-viewer {
-  background: radial-gradient(circle at 50% 42%, #280846 0%, #110322 54%, #000000 88%);
+  background: radial-gradient(circle at 50% 42%, var(--espectro-uv-centro) 0%, var(--espectro-uv-medio) 54%, var(--color-fondo-base) 88%);
 }
 body.theme-xray model-viewer {
-  background: radial-gradient(circle at 50% 42%, #062130 0%, #030e17 54%, #000000 88%);
+  background: radial-gradient(circle at 50% 42%, var(--espectro-xray-centro) 0%, var(--espectro-xray-medio) 54%, var(--color-fondo-base) 88%);
 }
 
-/* --- HOTSPOTS (Círculos oscuros con aro neón #C744FF, siempre visibles) --- */
+/* --- HOTSPOTS (Círculos oscuros con aro neón primario, siempre visibles) --- */
 .hotspot {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 2px solid #C744FF;
-  background: rgba(8, 4, 15, 0.94);
+  border: 2px solid var(--color-primario);
+  background: color-mix(in srgb, var(--color-fondo) 94%, transparent);
   font-size: 16px;
   cursor: pointer;
   display: flex;
@@ -58,17 +58,17 @@ body.theme-xray model-viewer {
   justify-content: center;
   opacity: 1 !important;
   visibility: visible !important;
-  box-shadow: 0 0 12px rgba(199, 68, 255, 0.85);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-primario) 85%, transparent);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hotspot:hover,
 .hotspot.selected {
   transform: scale(1.18);
-  box-shadow: 0 0 18px #C744FF;
+  box-shadow: 0 0 18px var(--color-primario);
 }
 
-/* --- BURBUJA MORADA TRANSLÚCIDA AL HACER CLICK EN FLOR / ABEJA / ROCA (MÁS ARRIBA Y CERCA DEL MODELO) --- */
+/* --- BURBUJA TRANSLÚCIDA AL HACER CLICK EN FLOR / ABEJA / ROCA --- */
 .zoom-bubble {
   align-self: center;
   width: 280px;
@@ -76,11 +76,11 @@ body.theme-xray model-viewer {
   min-height: 42px;
   padding: 9px 15px;
   margin-bottom: 44px;
-  background: rgba(155, 42, 220, 0.8);
+  background: color-mix(in srgb, var(--color-secundario) 80%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: 20px 20px 6px 20px;
-  box-shadow: 0 4px 16px rgba(155, 42, 220, 0.38);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-secundario) 38%, transparent);
   display: flex;
   align-items: center;
   pointer-events: none;
@@ -103,16 +103,16 @@ body.theme-xray model-viewer {
 }
 
 #zoom-bubble-text {
-  font-family: 'Jersey 10', sans-serif;
-  font-size: 1.08rem;
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-caption);
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.95);
+  color: color-mix(in srgb, var(--color-texto) 95%, transparent);
   text-align: left;
-  line-height: 1.15;
-  letter-spacing: 0.35px;
+  line-height: 1.18;
+  letter-spacing: 0.4px;
 }
 
-/* --- 2. CONTROLES INFERIORES 100% TRANSPARENTES (SIN SOMBRA NI RECUADRO BORROSO) --- */
+/* --- 2. CONTROLES INFERIORES 100% TRANSPARENTES --- */
 .hud-footer {
   position: fixed;
   bottom: 0;
@@ -121,7 +121,7 @@ body.theme-xray model-viewer {
   z-index: 10;
   width: 100%;
   max-width: 400px;
-  padding: 10px 16px 18px;
+  padding: 10px 16px max(18px, env(safe-area-inset-bottom));
   background: transparent;
   display: flex;
   flex-direction: column;
@@ -141,13 +141,15 @@ body.theme-xray model-viewer {
   width: 286px;
   max-width: 100%;
   margin-bottom: 12px;
-  font-family: 'Jersey 10', sans-serif;
-  font-size: 1.08rem;
-  color: rgba(243, 232, 255, 0.94);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-caption);
+  color: color-mix(in srgb, var(--color-texto-suave) 94%, transparent);
   text-align: center;
-  line-height: 1.15;
+  line-height: 1.18;
   letter-spacing: 0.4px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 10px rgba(199, 68, 255, 0.4);
+  text-shadow:
+    0 2px 8px color-mix(in srgb, var(--color-sombra) 95%, transparent),
+    0 0 10px color-mix(in srgb, var(--color-primario) 40%, transparent);
   padding: 0 6px;
 }
 
@@ -157,10 +159,10 @@ body.theme-xray model-viewer {
   max-width: 100%;
   height: 46px;
   border-radius: 23px;
-  background: rgba(16, 8, 32, 0.72);
+  background: color-mix(in srgb, var(--color-superficie) 72%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid color-mix(in srgb, var(--color-borde) 28%, transparent);
   padding: 5px 16px 8px;
   display: flex;
   flex-direction: column;
@@ -170,10 +172,11 @@ body.theme-xray model-viewer {
 
 .wavelength-status {
   align-self: flex-end;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--fuente-texto);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color-texto) 92%, transparent);
   line-height: 1;
   letter-spacing: 0.2px;
 }
@@ -184,18 +187,19 @@ body.theme-xray model-viewer {
   align-items: center;
 }
 
+/* Barra del espectro electromagnético científico (IR -> Visible -> UV -> Rayos X) */
 #spectrum-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 11px;
   border-radius: 999px;
-  background: linear-gradient(90deg, 
-    #ef4444 0%, 
-    #facc15 24%, 
-    #22c55e 45%, 
-    #2563eb 66%, 
-    #a855f7 84%, 
+  background: linear-gradient(90deg,
+    #ef4444 0%,
+    #facc15 24%,
+    #22c55e 45%,
+    #2563eb 66%,
+    #a855f7 84%,
     #38bdf8 100%
   );
   outline: none;
@@ -208,9 +212,9 @@ body.theme-xray model-viewer {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #e5e5e5;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 14px 5px rgba(199, 68, 255, 0.95);
+  background: var(--color-texto-suave);
+  border: 2px solid var(--color-texto);
+  box-shadow: 0 0 14px 5px color-mix(in srgb, var(--color-primario) 95%, transparent);
   cursor: pointer;
   transition: transform 0.15s ease;
 }
@@ -223,46 +227,47 @@ body.theme-xray model-viewer {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #e5e5e5;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 14px 5px rgba(199, 68, 255, 0.95);
+  background: var(--color-texto-suave);
+  border: 2px solid var(--color-texto);
+  box-shadow: 0 0 14px 5px color-mix(in srgb, var(--color-primario) 95%, transparent);
   cursor: pointer;
 }
 
-/* Botón Píldora Central de Tamaño Medio-Compacto (Figma: #C744FF con borde blanco 2px) */
+/* Botón Píldora Central Homologado */
 .main-pill-btn {
-  width: 132px;
-  height: 36px;
-  border-radius: 999px;
-  background: #C744FF;
-  border: 1.5px solid #FFFFFF;
-  color: #FFFFFF;
-  font-family: 'Jersey 10', sans-serif;
-  font-size: 1.18rem;
-  letter-spacing: 0.6px;
+  min-width: 144px;
+  height: var(--alto-btn-hud);
+  padding: 0 20px;
+  border-radius: var(--radio-btn);
+  background: linear-gradient(100deg, var(--color-primario), var(--color-secundario));
+  border: 2px solid var(--color-texto);
+  color: var(--color-texto);
+  font-family: var(--fuente-titulo);
+  font-size: var(--tam-btn-hud);
+  letter-spacing: 0.5px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 16px rgba(199, 68, 255, 0.5);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--color-primario) 50%, transparent);
   transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .main-pill-btn:active {
   transform: scale(0.96);
-  box-shadow: 0 0 22px rgba(199, 68, 255, 0.85);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--color-primario) 85%, transparent);
 }
 
-/* --- TEXTO INFERIOR (JetBrains Mono Regular 11px, 150%, #FFFFFF 57%) --- */
+/* --- TEXTO INFERIOR --- */
 .helper-text {
   width: 300px;
   max-width: 100%;
   min-height: 24px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 150%;
-  color: rgba(255, 255, 255, 0.65);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-helper);
+  font-weight: 600;
+  line-height: 1.38;
+  color: color-mix(in srgb, var(--color-texto-suave) 82%, transparent);
+  text-shadow: 0 1px 4px color-mix(in srgb, var(--color-sombra) 90%, transparent);
   text-align: center;
 }

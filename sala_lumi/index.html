@@ -2,18 +2,20 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#071226">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Sala Luminiscencia - Espectro Electromagnético</title>
   
-  <!-- Tipografías Figma: Jersey 10 y JetBrains Mono -->
+  <!-- Tipografías unificadas del proyecto: Jersey 10 y Nunito -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="../theme/paleta.css">
+  <link rel="stylesheet" href="style.css?v=20">
 
   <!-- Librería Model-Viewer -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
@@ -30,7 +32,13 @@
 </head>
 <body class="theme-ir">
 
-  <!-- 1. Visor 3D a Pantalla Limpia (Sin encabezado superior) -->
+  <!-- Logos institucionales superiores -->
+  <header class="barra-logos-hud" aria-label="Logos institucionales">
+    <img src="../assets/logo-planetario-tuxtla.png" alt="Planetario Tuxtla" class="logo-inst">
+    <img src="../assets/logo-agencia-digital.png" alt="Agencia Digital Tecnológica del Estado · Gobierno de Chiapas" class="logo-inst">
+  </header>
+
+  <!-- 1. Visor 3D a Pantalla Completa -->
   <model-viewer 
     id="visor-espectro" 
     camera-controls 
@@ -89,13 +97,13 @@
       Infrarrojo
     </button>
 
-    <!-- Texto guía claro en JetBrains Mono -->
+    <!-- Texto guía inferior en Nunito -->
     <p class="helper-text" id="helper-text">
       Desliza la barra de colores o toca el botón<br>para cambiar de espectro (toca 🌸 🐝 💎)
     </p>
 
   </footer>
 
-  <script type="module" src="script.js?v=16"></script>
+  <script type="module" src="script.js?v=17"></script>
 </body>
 </html>

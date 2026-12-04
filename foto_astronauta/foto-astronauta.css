@@ -1,13 +1,12 @@
 /* Planetario Tuxtla · Foto con Casco de Astronauta (AR Rostros) */
 :root {
-  color-scheme: dark;
-  --fondo: #080c21;
-  --morado: #b833ff;
-  --morado-oscuro: rgba(105, 38, 178, 0.88);
-  --rosa-neon: #ff2be2;
-  --cian: #7ce8ff;
-  --texto: #ffffff;
-  --suave: #d6dbf2;
+  --fondo: var(--color-fondo);
+  --morado: var(--color-primario);
+  --morado-oscuro: color-mix(in srgb, var(--color-primario-oscuro) 88%, transparent);
+  --rosa-neon: var(--color-acento-neon);
+  --cian: var(--color-acento-luz);
+  --texto: var(--color-texto);
+  --suave: var(--color-texto-suave);
 }
 
 *, *::before, *::after {
@@ -20,8 +19,8 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--fondo);
-  color: var(--texto);
+  background: var(--color-fondo);
+  color: var(--color-texto);
   font-family: 'Nunito', sans-serif;
 }
 
@@ -37,7 +36,7 @@ button:active {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--rosa-neon);
+  outline: 2px solid var(--color-acento-neon);
   outline-offset: 3px;
 }
 
@@ -51,7 +50,7 @@ button:focus-visible {
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  background: var(--fondo);
+  background: var(--color-fondo);
   overflow: hidden;
 }
 
@@ -76,7 +75,7 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 11;
-  background: #ffffff;
+  background: var(--color-texto);
   opacity: 0;
   pointer-events: none;
 }
@@ -115,10 +114,10 @@ button:focus-visible {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  background: rgba(12, 16, 42, 0.68);
-  border: 1px solid rgba(190, 180, 255, 0.38);
+  background: color-mix(in srgb, var(--color-superficie) 68%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-borde) 38%, transparent);
   backdrop-filter: blur(10px);
-  color: #ffffff;
+  color: var(--color-texto);
   border-radius: 11px;
 }
 
@@ -140,7 +139,11 @@ button:focus-visible {
   justify-content: center;
   gap: 14px;
   padding: max(14px, env(safe-area-inset-top)) 18px 20px;
-  background: radial-gradient(circle at 50% 45%, rgba(8, 12, 34, 0.35), rgba(5, 7, 22, 0.78));
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--color-fondo) 35%, transparent),
+    color-mix(in srgb, var(--color-fondo) 78%, transparent)
+  );
 }
 
 .barra-logos-superiores {
@@ -159,7 +162,7 @@ button:focus-visible {
   max-width: 44%;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--color-sombra) 60%, transparent));
 }
 
 .tarjeta-inicio {
@@ -168,9 +171,16 @@ button:focus-visible {
   min-height: min(510px, 76dvh);
   padding: 28px 24px 26px;
   border-radius: 28px;
-  border: 1px solid rgba(185, 160, 255, 0.26);
-  background: linear-gradient(155deg, rgba(28, 22, 68, 0.93), rgba(11, 13, 33, 0.95) 55%, rgba(24, 18, 56, 0.96));
-  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-borde) 26%, transparent);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--color-superficie-clara) 93%, transparent),
+    color-mix(in srgb, var(--color-fondo) 95%, transparent) 55%,
+    color-mix(in srgb, var(--color-superficie) 96%, transparent)
+  );
+  box-shadow:
+    0 22px 70px color-mix(in srgb, var(--color-sombra) 65%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--color-texto) 8%, transparent);
   backdrop-filter: blur(15px);
   display: flex;
   flex-direction: column;
@@ -193,7 +203,12 @@ button:focus-visible {
   width: 155px;
   height: 155px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(184, 51, 255, 0.36) 0%, rgba(124, 232, 255, 0.16) 55%, transparent 74%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-primario) 36%, transparent) 0%,
+    color-mix(in srgb, var(--color-acento-luz) 16%, transparent) 55%,
+    transparent 74%
+  );
   pointer-events: none;
 }
 
@@ -206,8 +221,8 @@ button:focus-visible {
 
 .estrella-portada {
   position: absolute;
-  color: #88edff;
-  text-shadow: 0 0 12px #70eaff;
+  color: var(--color-acento-luz);
+  text-shadow: 0 0 12px var(--color-acento-luz);
   font-size: 22px;
   pointer-events: none;
 }
@@ -234,7 +249,7 @@ button:focus-visible {
   font-family: 'Jersey 10', sans-serif;
   font-weight: 400;
   font-size: clamp(2.15rem, 8vw, 2.55rem);
-  color: #ffffff;
+  color: var(--color-texto);
   letter-spacing: 0.8px;
   line-height: 1;
 }
@@ -245,10 +260,10 @@ button:focus-visible {
   font-size: clamp(3.6rem, 14.5vw, 4.45rem);
   line-height: 0.88;
   letter-spacing: 1.5px;
-  color: var(--rosa-neon);
+  color: var(--color-acento-neon);
   text-shadow:
-    0 0 14px rgba(255, 43, 226, 0.85),
-    0 0 34px rgba(255, 43, 226, 0.55);
+    0 0 14px color-mix(in srgb, var(--color-acento-neon) 85%, transparent),
+    0 0 34px color-mix(in srgb, var(--color-acento-neon) 55%, transparent);
   margin-top: 2px;
 }
 
@@ -256,26 +271,27 @@ button:focus-visible {
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.44;
-  color: var(--suave);
+  color: var(--color-texto-suave);
   margin: 4px 0 8px;
 }
 
 .boton-principal {
   width: 78%;
-  border-radius: 999px;
+  min-height: var(--alto-btn-principal);
+  border-radius: var(--radio-btn);
   padding: 9px 18px;
-  background: linear-gradient(100deg, #b833ff, #844df7);
-  color: #ffffff;
+  background: linear-gradient(100deg, var(--color-primario), var(--color-secundario));
+  color: var(--color-texto);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-family: 'Jersey 10', sans-serif;
+  font-family: var(--fuente-titulo);
   font-weight: 400;
-  font-size: 1.45rem;
+  font-size: var(--tam-btn-principal);
   letter-spacing: 0.6px;
   line-height: 1;
-  box-shadow: 0 8px 26px rgba(184, 51, 255, 0.45);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--color-primario) 45%, transparent);
 }
 
 .boton-principal svg {
@@ -285,9 +301,9 @@ button:focus-visible {
 }
 
 .mensaje-error {
-  color: #ffe2e9;
-  background: rgba(158, 34, 88, 0.35);
-  border: 1px solid rgba(255, 131, 167, 0.45);
+  color: color-mix(in srgb, var(--color-error) 20%, var(--color-texto));
+  background: color-mix(in srgb, var(--color-error) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-error) 45%, transparent);
   border-radius: 11px;
   padding: 10px;
   font-size: 0.76rem;
@@ -321,11 +337,11 @@ button:focus-visible {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 2.5px solid #ffffff;
+  background: var(--color-texto);
+  border: 2.5px solid var(--color-texto);
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 4px 22px color-mix(in srgb, var(--color-sombra) 55%, transparent);
 }
 
 .boton-disparo span {
@@ -333,8 +349,8 @@ button:focus-visible {
   width: 45px;
   height: 45px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid #090c20;
+  background: var(--color-texto);
+  border: 2px solid var(--color-fondo);
 }
 
 /* ==========================================
@@ -344,7 +360,7 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 8;
-  background: #080c21;
+  background: var(--color-fondo);
 }
 
 .pantalla-resultado > img {
@@ -365,7 +381,7 @@ button:focus-visible {
   justify-content: center;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(transparent, rgba(5, 8, 25, 0.88) 45%);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--color-fondo) 88%, transparent) 45%);
 }
 
 .boton-repetir,
@@ -374,11 +390,12 @@ button:focus-visible {
   flex: 1;
   min-width: 0;
   max-width: 160px;
+  min-height: var(--alto-btn-hud);
   padding: 7px 10px;
-  border-radius: 999px;
-  font-family: 'Jersey 10', sans-serif;
+  border-radius: var(--radio-btn);
+  font-family: var(--fuente-titulo);
   font-weight: 400;
-  font-size: 1.08rem;
+  font-size: var(--tam-btn-hud);
   letter-spacing: 0.4px;
   white-space: nowrap;
   display: inline-flex;
@@ -389,17 +406,17 @@ button:focus-visible {
 
 .boton-repetir {
   background: var(--morado-oscuro);
-  border: 2px solid rgba(255, 255, 255, 0.22);
+  border: 2px solid color-mix(in srgb, var(--color-texto) 22%, transparent);
   backdrop-filter: blur(8px);
-  color: rgba(255, 255, 255, 0.92);
+  color: color-mix(in srgb, var(--color-texto) 92%, transparent);
 }
 
 .boton-compartir {
   flex: 1.2;
-  background: linear-gradient(100deg, #ff2be2, #b833ff);
-  border: 2px solid #ffffff;
-  color: #ffffff;
-  box-shadow: 0 4px 20px rgba(255, 43, 226, 0.5);
+  background: linear-gradient(100deg, var(--color-acento-neon), var(--color-primario));
+  border: 2px solid var(--color-texto);
+  color: var(--color-texto);
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--color-acento-neon) 50%, transparent);
 }
 
 .boton-compartir svg {
@@ -409,10 +426,10 @@ button:focus-visible {
 }
 
 .boton-guardar {
-  background: var(--morado);
-  border: 2px solid #ffffff;
-  color: #ffffff;
-  box-shadow: 0 4px 20px rgba(184, 51, 255, 0.55);
+  background: var(--color-primario);
+  border: 2px solid var(--color-texto);
+  color: var(--color-texto);
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--color-primario) 55%, transparent);
 }
 
 /* Modal / Panel de compartir en redes sociales */
@@ -420,7 +437,7 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 14;
-  background: rgba(5, 8, 24, 0.72);
+  background: color-mix(in srgb, var(--color-fondo) 72%, transparent);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -430,11 +447,15 @@ button:focus-visible {
 
 .tarjeta-compartir {
   width: min(100%, 380px);
-  background: linear-gradient(155deg, rgba(28, 22, 68, 0.97), rgba(12, 15, 38, 0.98));
-  border: 1px solid rgba(200, 175, 255, 0.35);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--color-superficie-clara) 97%, transparent),
+    color-mix(in srgb, var(--color-fondo) 98%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--color-borde) 35%, transparent);
   border-radius: 22px;
   padding: 18px;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--color-sombra) 75%, transparent);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -450,7 +471,7 @@ button:focus-visible {
   font-family: 'Jersey 10', sans-serif;
   font-weight: 400;
   font-size: 1.7rem;
-  color: #ffffff;
+  color: var(--color-texto);
   letter-spacing: 0.5px;
 }
 
@@ -458,8 +479,8 @@ button:focus-visible {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--color-texto) 12%, transparent);
+  color: var(--color-texto);
   font-size: 0.95rem;
   display: grid;
   place-items: center;
@@ -468,15 +489,15 @@ button:focus-visible {
 .etiqueta-publicacion {
   font-size: 0.76rem;
   font-weight: 700;
-  color: var(--suave);
+  color: var(--color-texto-suave);
 }
 
 .texto-publicacion {
   width: 100%;
   border-radius: 12px;
-  border: 1px solid rgba(184, 51, 255, 0.5);
-  background: rgba(8, 11, 28, 0.85);
-  color: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--color-primario) 50%, transparent);
+  background: color-mix(in srgb, var(--color-fondo) 85%, transparent);
+  color: var(--color-texto);
   font: inherit;
   font-size: 0.82rem;
   line-height: 1.35;
@@ -486,45 +507,44 @@ button:focus-visible {
 
 .botones-redes {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 8px;
   margin-top: 2px;
 }
 
 .boton-red {
-  padding: 9px 12px;
-  border-radius: 12px;
-  font-family: 'Jersey 10', sans-serif;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  font-family: var(--fuente-titulo);
   font-weight: 400;
-  font-size: 1.15rem;
-  letter-spacing: 0.4px;
-  color: #ffffff;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+  color: var(--color-texto);
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid color-mix(in srgb, var(--color-texto) 24%, transparent);
 }
 
-.boton-red-principal {
-  grid-column: 1 / -1;
-  background: linear-gradient(100deg, #ff2be2, #b833ff);
-  border-color: #ffffff;
-  padding: 10px 14px;
-  font-size: 1.2rem;
+.boton-red svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.boton-instagram {
+  background: linear-gradient(100deg, #f58529, #dd2a7b 52%, #8134af);
 }
 
 .boton-whatsapp {
-  background: #16a34a;
+  background: var(--color-exito);
 }
 
 .boton-facebook {
-  background: #2563eb;
-}
-
-.boton-x {
-  grid-column: 1 / -1;
-  background: #1e293b;
+  background: #1877f2;
 }
 
 .aviso {
@@ -535,14 +555,14 @@ button:focus-visible {
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100% - 32px);
-  background: rgba(18, 24, 57, 0.94);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--color-superficie) 94%, transparent);
+  color: var(--color-texto);
   padding: 10px 15px;
   border-radius: 12px;
   font-size: 0.78rem;
   font-weight: 700;
   text-align: center;
-  border: 1px solid var(--morado);
+  border: 1px solid var(--color-primario);
 }
 
 @keyframes flotarCasco {
