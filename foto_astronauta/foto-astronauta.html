@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080c21">
+  <meta name="description" content="Tómate una foto como astronauta con detección facial para ti y tu familia en el Planetario Tuxtla.">
+  <title>Foto Astronauta | Planetario Tuxtla</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="foto-astronauta.css">
+  <!-- MediaPipe Face Detection para detectar 1 o varios rostros (individual y familia) en tiempo real -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4/face_detection.js" crossorigin="anonymous" defer></script>
+  <script src="casco-data.js" defer></script>
+  <script src="foto-astronauta.js" defer></script>
+</head>
+<body>
+  <main id="app" class="fotomaton">
+    <video id="video-camara" autoplay muted playsinline aria-hidden="true"></video>
+    <canvas id="lienzo-foto" aria-label="Vista previa de cámara con casco de astronauta en tiempo real"></canvas>
+    <div id="destello" class="destello" aria-hidden="true"></div>
+
+    <!-- Cabecera superior visible en cámara (v1) sin logos ni contador que tapen la toma -->
+    <header id="cabecera" class="cabecera" hidden>
+      <button id="cambiar-camara" class="boton-cambiar" type="button" aria-label="Cambiar entre cámara frontal y trasera" title="Cambiar cámara" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8h13l-3-3m6 11H7l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 8l-3 3M7 16l3-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Pantalla 1: Portada (foto-astronauta) -->
+    <section id="bienvenida" class="pantalla-inicio" aria-labelledby="titulo-inicio">
+      <div class="barra-logos-superiores" aria-label="Logos institucionales">
+        <img src="img/logo-planetario.png" alt="Planetario Tuxtla" class="logo-inst logo-planetario-top">
+        <img src="img/logo-agencia.png" alt="Agencia Digital Tecnológica del Estado · Gobierno de Chiapas" class="logo-inst logo-agencia">
+      </div>
+
+      <div class="tarjeta-inicio">
+        <div class="ilustracion-casco" aria-hidden="true">
+          <canvas id="casco-portada" width="260" height="260"></canvas>
+          <span class="estrella-portada a">✦</span>
+          <span class="estrella-portada b">✧</span>
+        </div>
+
+        <h1 id="titulo-inicio" class="titulo-portada">
+          <span class="subtitulo-portada">Misión</span>
+          <strong class="palabra-neon">ASTRONAUTA</strong>
+        </h1>
+
+        <p class="descripcion-inicio">
+          Posa junto al astronauta o en familia.<br>
+          Detectamos tu rostro para colocarte<br>
+          el casco espacial automáticamente.
+        </p>
+
+        <button id="iniciar-camara" class="boton-principal" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h3l2-2.5h6L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="currentColor"/>
+            <circle cx="12" cy="13.5" r="3.6" fill="#b833ff"/>
+          </svg>
+          <span>Activar camara</span>
+        </button>
+
+        <p id="mensaje-error" class="mensaje-error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- Pantalla 2: Controles de cámara (foto-astronauta-v1) -->
+    <section id="controles" class="controles" aria-label="Controles de foto con casco de astronauta" hidden>
+      <div class="fila-disparo">
+        <button id="tomar-foto" type="button" class="boton-disparo" aria-label="Tomar fotografía">
+          <span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pantalla 3: Resultado (foto-astronauta-v2) -->
+    <section id="resultado" class="pantalla-resultado" aria-label="Vista previa de la foto capturada" hidden>
+      <img id="foto-capturada" alt="Tu fotografía con casco de astronauta en el Planetario Tuxtla">
+      <div class="acciones-resultado">
+        <button id="repetir-foto" type="button" class="boton-repetir">← Repetir</button>
+        <button id="compartir-foto" type="button" class="boton-compartir" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" fill="currentColor"/>
+            <circle cx="6" cy="12" r="3" fill="currentColor"/>
+            <circle cx="18" cy="19" r="3" fill="currentColor"/>
+            <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span>Compartir</span>
+        </button>
+      </div>
+
+      <!-- Modal / Panel para compartir en redes sociales con texto precargado del Planetario Tuxtla -->
+      <div id="panel-compartir" class="panel-compartir" role="dialog" aria-modal="true" aria-labelledby="titulo-compartir" hidden>
+        <div class="tarjeta-compartir">
+          <div class="cabecera-compartir">
+            <h2 id="titulo-compartir">Compartir en redes</h2>
+            <button id="cerrar-compartir" type="button" class="boton-cerrar-compartir" aria-label="Cerrar panel de compartir">✕</button>
+          </div>
+
+          <label for="texto-publicacion" class="etiqueta-publicacion">Texto incluido en tu publicación:</label>
+          <textarea id="texto-publicacion" class="texto-publicacion" rows="2">¡Viviendo la Misión Astronauta en el Planetario Tuxtla! 🚀👩‍🚀✨ #PlanetarioTuxtla</textarea>
+
+          <div class="botones-redes">
+            <button id="red-nativo" type="button" class="boton-red boton-red-principal">
+              <span>📲 Compartir foto y texto</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+  </main>
+</body>
+</html>
