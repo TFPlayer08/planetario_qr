@@ -1,0 +1,47 @@
+# ==============================================================================
+# Planetario QR — Requisitos de entorno y dependencias
+# Repositorio: https://github.com/TFPlayer08/planetario_qr
+# ==============================================================================
+#
+# NOTA IMPORTANTE (Arquitectura 100% Web Estática — HTML5 / CSS3 / JS):
+# Este proyecto NO requiere paquetes externos de Python (pip) ni de Node.js (npm)
+# para ejecutarse o desplegarse. Para pruebas locales únicamente utiliza el
+# servidor HTTP integrado en la biblioteca estándar de Python 3:
+#
+#   python -m http.server 5500 --bind 0.0.0.0
+#
+# Ejecutar `pip install -r requirements.txt` finalizará sin errores (código 0)
+# sin instalar dependencias innecesarias.
+#
+# ==============================================================================
+# 1. ENTORNOS Y HERRAMIENTAS DE DESARROLLO / DESPLIEGUE
+# ==============================================================================
+# - Python >= 3.10 (opcional, solo para servidor local `http.server`)
+# - Navegador cliente: Android Chrome, iOS Safari, Chrome / Edge / Firefox moderno
+#   con soporte WebGL 2.0, Web Audio API, Canvas 2D y MediaDevices (getUserMedia)
+# - Hosting producción: Servidor web estático HTTPS (GitHub Pages, Nginx o Apache)
+#   con TLS 1.2/1.3 (obligatorio para permisos de cámara y Web Share API en móvil)
+# - Base de datos: No aplica (ejecución 100% en memoria del navegador cliente)
+# - Espacio en disco: < 5 MB
+#
+# ==============================================================================
+# 2. DEPENDENCIAS CLIENTE VÍA CDN (Open Source — $0 MXN)
+# ==============================================================================
+# [Visores 3D: bobina/, sala_lumi/, satelite/]
+# - @google/model-viewer==4.0.0                 (Apache 2.0 | ajax.googleapis.com)
+# - three==0.160.0 + GLTFExporter               (MIT        | unpkg.com)
+# - Web Audio API                               (W3C        | Nativa del navegador)
+#
+# [Experiencias 3D y WebAR: hoyo_negro/, entrada/, marcador_luna/]
+# - three==0.128.0 (r128) + OrbitControls       (MIT        | cdnjs.cloudflare.com / jsdelivr)
+# - Cloudinary CDN (audio MP3, foto, video MP4) (HTTPS      | res.cloudinary.com)
+#
+# [Fotomatones WebAR: foto_corredor/, foto_astronauta/, foto_espacial/]
+# - @mediapipe/holistic (latest)                (Apache 2.0 | cdn.jsdelivr.net)
+# - @mediapipe/face_detection==0.4              (Apache 2.0 | cdn.jsdelivr.net)
+# - MediaDevices API (getUserMedia), Canvas 2D,
+#   Clipboard API, Web Share API                (W3C        | Nativas del navegador)
+#
+# [Identidad Visual Compartida: theme/paleta.css]
+# - Google Fonts: Jersey 10, Nunito             (SIL OFL    | fonts.googleapis.com)
+# ==============================================================================
