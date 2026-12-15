@@ -1,0 +1,59 @@
+[33mcommit 8b0c4da21ef141f218750a367352f9025f04bc81[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmis-cambios[m[33m)[m
+Author: pariz20201 <parisgranados91@gmail.com>
+Date:   Fri Dec 4 13:23:04 2026 -0600
+
+    cambios paris
+
+[33mcommit 51aa403bd21d6a3aba2e5658623ce409d8d9c3c1[m
+Author: DorianAlejandro <marroquindorian@gmail.com>
+Date:   Tue Dec 1 21:12:11 2026 -0600
+
+    Ajustes finales en bobina, sala_lumi y satelite
+
+[33mcommit 42af9c9773b5516d7d2f2494084bf4e5682672a1[m
+Author: AqUiLeS-OZ <aquilesortiz11@gmail.com>
+Date:   Tue Dec 1 11:16:42 2026 -0600
+
+    Add files via upload
+
+[33mcommit 01ac31384373c286e74d52c361323fdcdde40aee[m
+Author: AqUiLeS-OZ <aquilesortiz11@gmail.com>
+Date:   Tue Dec 1 11:15:20 2026 -0600
+
+    Delete marcador_luna directory
+
+[33mcommit 2cd79de3240a32b5c73a10d8ce13dd4522a25fe7[m
+Author: AqUiLeS-OZ <aquilesortiz11@gmail.com>
+Date:   Tue Dec 1 11:14:59 2026 -0600
+
+    Delete foto_espacial directory
+
+[33mcommit 6fcd81383b750681b83e8ab540dcc0104ec1c0a9[m
+Author: AqUiLeS-OZ <aquilesortiz11@gmail.com>
+Date:   Tue Dec 1 11:14:34 2026 -0600
+
+    Delete foto_astronauta directory
+
+[33mcommit 833a818afb43ab1332092a2d410b45b0d4576727[m
+Author: Pariss <parisgranados91@gmail.com>
+Date:   Tue Dec 1 11:08:29 2026 -0600
+
+    Add files via upload
+
+[33mcommit 09f1173f2f8e86a02610ed1b88c174fda79e0954[m
+Author: AqUiLeS-OZ <aquilesortiz11@gmail.com>
+Date:   Tue Dec 1 10:55:04 2026 -0600
+
+    Add files via upload
+
+[33mcommit 73bf7608eaf375d393f4a5a2e453306c7c8826d8[m
+Author: DorianAlejandro <marroquindorian@gmail.com>
+Date:   Fri Nov 27 23:32:08 2026 -0600
+
+    Agregar los 3 primemros qrs con las implementaciones del miercoles 25 nov y actualizar gitignore
+
+[33mcommit 222b441867eef93056fd59462550ffa8b31df6ab[m
+Author: DorianAlejandro <marroquindorian@gmail.com>
+Date:   Fri Nov 27 23:25:56 2026 -0600
+
+    Subir carpetas satelite, sala_lumi y bobina

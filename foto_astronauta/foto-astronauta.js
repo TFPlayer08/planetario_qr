@@ -422,7 +422,7 @@ function titulosFoto(c, w, h) {
   c.textAlign = 'center';
   c.textBaseline = 'middle';
   c.lineJoin = 'round';
-  c.strokeStyle = 'rgba(8, 10, 28, 0.84)';
+  c.strokeStyle = 'rgba(7, 18, 38, 0.84)';
 
   if (esHorizontal) {
     // En horizontal se reduce y se coloca en una sola línea superior para no tapar el casco
@@ -635,7 +635,7 @@ function dibujarEscenarioYCascos(c, w, h, tiempo, permitirImg = true) {
     c.beginPath();
     c.arc(x, y, estrella.r * (esHorizontal ? 0.72 : 1), 0, Math.PI * 2);
     c.fill();
-    if (indice % 5 === 0) trazarEstrella(c, x, y, 3.6 * esc, '#ff2be2');
+    if (indice % 5 === 0) trazarEstrella(c, x, y, 3.6 * esc, '#38bdf8');
   });
 
   // 4. Dibujos 2D sin marco y reducidos en horizontal (incluye el nuevo astronauta con globos)
@@ -655,9 +655,9 @@ function dibujarEscenarioYCascos(c, w, h, tiempo, permitirImg = true) {
 
 function fondoDemostracion(c, w, h, tiempo) {
   const g = c.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, '#070b1e');
-  g.addColorStop(0.5, '#131638');
-  g.addColorStop(1, '#071226');
+  g.addColorStop(0, '#071226');
+  g.addColorStop(0.5, '#0f1f3d');
+  g.addColorStop(1, '#172e59');
   c.fillStyle = g;
   c.fillRect(0, 0, w, h);
 
@@ -775,7 +775,7 @@ function mostrarAviso(mensaje) {
   }, 3000);
 }
 
-const iconoCamaraBtn = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="12" cy="13.5" r="3.6" fill="#b833ff"/></svg>';
+const iconoCamaraBtn = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="12" cy="13.5" r="3.6" fill="var(--color-primario)"/></svg>';
 
 async function encenderCamara() {
   if (cambiandoCamara) return;
